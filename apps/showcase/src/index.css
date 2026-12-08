@@ -1,0 +1,4 @@
+@import "tailwindcss";
+@import "@openlinkos/tact-tokens/fonts.css";
+@import "@openlinkos/tact-tokens/tokens.css";
+@import "@openlinkos/tact-tokens/tailwind.css";

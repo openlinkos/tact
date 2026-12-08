@@ -1,0 +1,38 @@
+{
+  "name": "@openlinkos/tact-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Tact by OpenLinkOS — Pure-carbon hardware design system, 294 W3C DTCG tokens, 62 Strict-CSP React 19 + Base UI components, real physics optics, and 47 single-responsibility Atomic HIG specs.",
+  "license": "MIT",
+  "author": "OpenLinkOS",
+  "homepage": "https://tact.openlinkos.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/openlinkos/tact.git"
+  },
+  "bugs": {
+    "url": "https://github.com/openlinkos/tact/issues"
+  },
+  "type": "module",
+  "packageManager": "pnpm@10.28.1",
+  "engines": {
+    "node": ">=22.20"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @openlinkos/tact-showcase dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "vitest run",
+    "test:e2e": "node test/e2e/run.mjs --tier all",
+    "test:perf": "python3 test/e2e/perf-benchmark.py",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.15",
+    "@types/node": "24.19.2",
+    "typescript": "7.0.2",
+    "vite": "8.3.4",
+    "vitest": "5.0.5"
+  }
+}

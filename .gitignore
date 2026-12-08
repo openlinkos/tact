@@ -1,0 +1,16 @@
+.DS_Store
+Thumbs.db
+.env
+.env.*
+.claude/settings.local.json
+
+# node / build
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
+
+# Python / E2E
+__pycache__/
+*.pyc
+.pytest_cache/

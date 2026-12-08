@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "skipLibCheck": false,
+    "noEmit": true,
+    "paths": {
+      "@/components/ui/*": ["../../packages/registry/src/components/ui/*"],
+      "@/lib/utils": ["../../packages/registry/src/lib/utils.ts"],
+      "@/lib/theme-bridge": ["../../packages/registry/src/lib/theme-bridge.ts"],
+      "@/lib/use-pointer-light": ["../../packages/registry/src/lib/use-pointer-light.ts"],
+      "@/styles/openlinkos.css": ["../../packages/registry/src/styles/openlinkos.css"],
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["src"]
+}

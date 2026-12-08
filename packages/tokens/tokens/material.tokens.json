@@ -1,0 +1,624 @@
+{
+  "$description": "Optical material and directional specular rim tokens for L1-L4 spatial depth tiers. Concrete light and dark declarations (zero light-dark()).",
+  "glass": {
+    "clear": {
+      "bg": {
+        "$type": "color",
+        "$description": "Clear utility glass fill for media overlays and non-dense floating chips.",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 1, 1],
+          "alpha": 0.64,
+          "hex": "#ffffff"
+        },
+        "$extensions": {
+          "com.openlinkos": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [0.1255, 0.1255, 0.1255],
+              "alpha": 0.48,
+              "hex": "#202020"
+            }
+          }
+        }
+      },
+      "blur": {
+        "$type": "dimension",
+        "$description": "Backdrop blur radius for clear utility glass.",
+        "$value": { "value": 16, "unit": "px" }
+      }
+    },
+    "regular": {
+      "bg": {
+        "$type": "color",
+        "$description": "Regular L3 floating glass fill for sticky headers, toolbars, menus, popovers, and toasts.",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 1, 1],
+          "alpha": 0.82,
+          "hex": "#ffffff"
+        },
+        "$extensions": {
+          "com.openlinkos": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [0.1255, 0.1255, 0.1255],
+              "alpha": 0.78,
+              "hex": "#202020"
+            }
+          }
+        }
+      },
+      "blur": {
+        "$type": "dimension",
+        "$description": "Backdrop blur radius for regular L3 floating glass.",
+        "$value": { "value": 26, "unit": "px" }
+      }
+    },
+    "thick": {
+      "bg": {
+        "$type": "color",
+        "$description": "Thick L4 modal glass fill for dialogs, drawers, and command palettes.",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 1, 1],
+          "alpha": 0.92,
+          "hex": "#ffffff"
+        },
+        "$extensions": {
+          "com.openlinkos": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [0.1059, 0.1059, 0.1059],
+              "alpha": 0.88,
+              "hex": "#1b1b1b"
+            }
+          }
+        }
+      },
+      "blur": {
+        "$type": "dimension",
+        "$description": "Backdrop blur radius for thick L4 modal glass.",
+        "$value": { "value": 40, "unit": "px" }
+      }
+    },
+    "well": {
+      "bg": {
+        "$type": "color",
+        "$description": "L1 recessed optical glass well fill for tracks, nested fields, and segmented channels.",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0, 0, 0],
+          "alpha": 0.04,
+          "hex": "#000000"
+        },
+        "$extensions": {
+          "com.openlinkos": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [0.0627, 0.0627, 0.0627],
+              "alpha": 0.72,
+              "hex": "#101010"
+            }
+          }
+        }
+      }
+    },
+    "island": {
+      "bg": {
+        "$type": "color",
+        "$description": "L3 elevated floating navigation island and dock fill.",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 1, 1],
+          "alpha": 0.86,
+          "hex": "#ffffff"
+        },
+        "$extensions": {
+          "com.openlinkos": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [0.1255, 0.1255, 0.1255],
+              "alpha": 0.82,
+              "hex": "#202020"
+            }
+          }
+        }
+      }
+    },
+    "saturate": {
+      "$type": "number",
+      "$description": "Backdrop saturation boost for clear and regular glass tiers.",
+      "$value": 195,
+      "$extensions": {
+        "com.openlinkos": {
+          "unit": "%"
+        }
+      }
+    },
+    "saturate-thick": {
+      "$type": "number",
+      "$description": "Backdrop saturation boost for thick L4 modal glass.",
+      "$value": 210,
+      "$extensions": {
+        "com.openlinkos": {
+          "unit": "%"
+        }
+      }
+    },
+    "border-clear": {
+      "$type": "color",
+      "$description": "Hairline edge border for clear utility glass.",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0, 0],
+        "alpha": 0.07,
+        "hex": "#000000"
+      },
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": {
+            "colorSpace": "srgb",
+            "components": [1, 1, 1],
+            "alpha": 0.08,
+            "hex": "#ffffff"
+          }
+        }
+      }
+    },
+    "border-regular": {
+      "$type": "color",
+      "$description": "Hairline edge border for regular L3 floating glass.",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0, 0],
+        "alpha": 0.09,
+        "hex": "#000000"
+      },
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": {
+            "colorSpace": "srgb",
+            "components": [1, 1, 1],
+            "alpha": 0.1,
+            "hex": "#ffffff"
+          }
+        }
+      }
+    },
+    "border-thick": {
+      "$type": "color",
+      "$description": "Hairline edge border for thick L4 modal glass.",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0, 0],
+        "alpha": 0.12,
+        "hex": "#000000"
+      },
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": {
+            "colorSpace": "srgb",
+            "components": [1, 1, 1],
+            "alpha": 0.12,
+            "hex": "#ffffff"
+          }
+        }
+      }
+    }
+  },
+  "rim": {
+    "$type": "shadow",
+    "specular": {
+      "$description": "Overhead directional grazing specular rim for L2 surfaces and L3 glass.",
+      "$value": [
+        {
+          "inset": true,
+          "color": {
+            "colorSpace": "srgb",
+            "components": [1, 1, 1],
+            "alpha": 0.95,
+            "hex": "#ffffff"
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 1, "unit": "px" },
+          "blur": { "value": 0, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        },
+        {
+          "inset": true,
+          "color": {
+            "colorSpace": "srgb",
+            "components": [1, 1, 1],
+            "alpha": 0.42,
+            "hex": "#ffffff"
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 0, "unit": "px" },
+          "blur": { "value": 0, "unit": "px" },
+          "spread": { "value": 1, "unit": "px" }
+        }
+      ],
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": [
+            {
+              "inset": true,
+              "color": {
+                "colorSpace": "srgb",
+                "components": [1, 1, 1],
+                "alpha": 0.14,
+                "hex": "#ffffff"
+              },
+              "offsetX": { "value": 0, "unit": "px" },
+              "offsetY": { "value": 1, "unit": "px" },
+              "blur": { "value": 0, "unit": "px" },
+              "spread": { "value": 0, "unit": "px" }
+            },
+            {
+              "inset": true,
+              "color": {
+                "colorSpace": "srgb",
+                "components": [1, 1, 1],
+                "alpha": 0.04,
+                "hex": "#ffffff"
+              },
+              "offsetX": { "value": 0, "unit": "px" },
+              "offsetY": { "value": 0, "unit": "px" },
+              "blur": { "value": 0, "unit": "px" },
+              "spread": { "value": 1, "unit": "px" }
+            }
+          ]
+        }
+      }
+    },
+    "specular-strong": {
+      "$description": "Prominent top-edge specular rim for L4 modal glass overlays.",
+      "$value": [
+        {
+          "inset": true,
+          "color": {
+            "colorSpace": "srgb",
+            "components": [1, 1, 1],
+            "alpha": 0.96,
+            "hex": "#ffffff"
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 1, "unit": "px" },
+          "blur": { "value": 0, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        }
+      ],
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": [
+            {
+              "inset": true,
+              "color": {
+                "colorSpace": "srgb",
+                "components": [1, 1, 1],
+                "alpha": 0.18,
+                "hex": "#ffffff"
+              },
+              "offsetX": { "value": 0, "unit": "px" },
+              "offsetY": { "value": 1, "unit": "px" },
+              "blur": { "value": 0, "unit": "px" },
+              "spread": { "value": 0, "unit": "px" }
+            }
+          ]
+        }
+      }
+    },
+    "control": {
+      "$description": "Tactile top specular edge for solid primary and semantic action controls.",
+      "$value": [
+        {
+          "inset": true,
+          "color": {
+            "colorSpace": "srgb",
+            "components": [1, 1, 1],
+            "alpha": 0.28,
+            "hex": "#ffffff"
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 1, "unit": "px" },
+          "blur": { "value": 0, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        }
+      ],
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": [
+            {
+              "inset": true,
+              "color": {
+                "colorSpace": "srgb",
+                "components": [1, 1, 1],
+                "alpha": 0.22,
+                "hex": "#ffffff"
+              },
+              "offsetX": { "value": 0, "unit": "px" },
+              "offsetY": { "value": 1, "unit": "px" },
+              "blur": { "value": 0, "unit": "px" },
+              "spread": { "value": 0, "unit": "px" }
+            }
+          ]
+        }
+      }
+    },
+    "top-inner": {
+      "$description": "Crisp 1px top inner highlight rim for matte controls, elevated surfaces, and thumbs.",
+      "$value": [
+        {
+          "inset": true,
+          "color": {
+            "colorSpace": "srgb",
+            "components": [1, 1, 1],
+            "alpha": 0.85,
+            "hex": "#ffffff"
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 1, "unit": "px" },
+          "blur": { "value": 0, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        }
+      ],
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": [
+            {
+              "inset": true,
+              "color": {
+                "colorSpace": "srgb",
+                "components": [1, 1, 1],
+                "alpha": 0.08,
+                "hex": "#ffffff"
+              },
+              "offsetX": { "value": 0, "unit": "px" },
+              "offsetY": { "value": 1, "unit": "px" },
+              "blur": { "value": 0, "unit": "px" },
+              "spread": { "value": 0, "unit": "px" }
+            }
+          ]
+        }
+      }
+    },
+    "card": {
+      "$description": "Restrained 1px top inner hairline rim for opaque L2 cards.",
+      "$value": [
+        {
+          "inset": true,
+          "color": {
+            "colorSpace": "srgb",
+            "components": [1, 1, 1],
+            "alpha": 0.9,
+            "hex": "#ffffff"
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 1, "unit": "px" },
+          "blur": { "value": 0, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        }
+      ],
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": [
+            {
+              "inset": true,
+              "color": {
+                "colorSpace": "srgb",
+                "components": [1, 1, 1],
+                "alpha": 0.06,
+                "hex": "#ffffff"
+              },
+              "offsetX": { "value": 0, "unit": "px" },
+              "offsetY": { "value": 1, "unit": "px" },
+              "blur": { "value": 0, "unit": "px" },
+              "spread": { "value": 0, "unit": "px" }
+            }
+          ]
+        }
+      }
+    },
+    "well": {
+      "$description": "Recessed L1 well depth rim with soft top ambient occlusion and bottom lip highlight.",
+      "$value": [
+        {
+          "inset": true,
+          "color": {
+            "colorSpace": "srgb",
+            "components": [0, 0, 0],
+            "alpha": 0.06,
+            "hex": "#000000"
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 1, "unit": "px" },
+          "blur": { "value": 2, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        },
+        {
+          "inset": true,
+          "color": {
+            "colorSpace": "srgb",
+            "components": [1, 1, 1],
+            "alpha": 0.82,
+            "hex": "#ffffff"
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": -1, "unit": "px" },
+          "blur": { "value": 0, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        }
+      ],
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": [
+            {
+              "inset": true,
+              "color": {
+                "colorSpace": "srgb",
+                "components": [0, 0, 0],
+                "alpha": 0.3,
+                "hex": "#000000"
+              },
+              "offsetX": { "value": 0, "unit": "px" },
+              "offsetY": { "value": 1, "unit": "px" },
+              "blur": { "value": 4, "unit": "px" },
+              "spread": { "value": 0, "unit": "px" }
+            },
+            {
+              "inset": true,
+              "color": {
+                "colorSpace": "srgb",
+                "components": [1, 1, 1],
+                "alpha": 0.05,
+                "hex": "#ffffff"
+              },
+              "offsetX": { "value": 0, "unit": "px" },
+              "offsetY": { "value": -1, "unit": "px" },
+              "blur": { "value": 0, "unit": "px" },
+              "spread": { "value": 0, "unit": "px" }
+            }
+          ]
+        }
+      }
+    },
+    "hi": {
+      "$type": "color",
+      "$description": "Directional Fresnel primary high-angle specular border stop.",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 1, 1],
+        "alpha": 0.92,
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": {
+            "colorSpace": "srgb",
+            "components": [1, 1, 1],
+            "alpha": 0.54,
+            "hex": "#ffffff"
+          }
+        }
+      }
+    },
+    "mid": {
+      "$type": "color",
+      "$description": "Directional Fresnel mid-angle specular border transition stop.",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 1, 1],
+        "alpha": 0.26,
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": {
+            "colorSpace": "srgb",
+            "components": [1, 1, 1],
+            "alpha": 0.08,
+            "hex": "#ffffff"
+          }
+        }
+      }
+    },
+    "lo": {
+      "$type": "color",
+      "$description": "Directional Fresnel shadow-edge return stop.",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0, 0],
+        "alpha": 0.07,
+        "hex": "#000000"
+      },
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": {
+            "colorSpace": "srgb",
+            "components": [1, 1, 1],
+            "alpha": 0.22,
+            "hex": "#ffffff"
+          }
+        }
+      }
+    },
+    "pointer": {
+      "$type": "color",
+      "$description": "Local pointer-reactive Fresnel rim peak colour.",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 1, 1],
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": {
+            "colorSpace": "srgb",
+            "components": [1, 1, 1],
+            "alpha": 0.92,
+            "hex": "#ffffff"
+          }
+        }
+      }
+    },
+    "caustic": {
+      "$type": "color",
+      "$description": "Pointer-following internal surface caustic sheen.",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 1, 1],
+        "alpha": 0.55,
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": {
+            "colorSpace": "srgb",
+            "components": [1, 1, 1],
+            "alpha": 0.085,
+            "hex": "#ffffff"
+          }
+        }
+      }
+    },
+    "dome-sheen": {
+      "$type": "color",
+      "$description": "Internal vertical dome meniscus sheen stop.",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 1, 1],
+        "alpha": 0.68,
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": {
+            "colorSpace": "srgb",
+            "components": [1, 1, 1],
+            "alpha": 0.11,
+            "hex": "#ffffff"
+          }
+        }
+      }
+    },
+    "white": {
+      "$type": "color",
+      "$description": "Pure optical white specular reference for masks and specular gradients.",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 1, 1],
+        "hex": "#ffffff"
+      }
+    },
+    "black": {
+      "$type": "color",
+      "$description": "Pure optical black shade reference for deep shadow and mask stops.",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0, 0],
+        "hex": "#000000"
+      }
+    }
+  }
+}

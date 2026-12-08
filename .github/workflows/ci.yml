@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Lint, build, typecheck, DESIGN.md & test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright Chromium for registry consumer CSP tests
+        run: |
+          python -m pip install --upgrade pip playwright
+          python -m playwright install chromium
+          echo "PYTHON_BIN=$(python -c 'import sys; print(sys.executable)')" >> "$GITHUB_ENV"
+
+      - name: Install Linux Playwright system dependencies
+        if: runner.os == 'Linux'
+        run: python -m playwright install-deps chromium
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Build all packages & showcase
+        run: pnpm build
+
+      - name: Typecheck
+        run: pnpm -r --if-present typecheck
+
+      - name: Validate DESIGN.md contract
+        run: npx --yes @google/design.md lint DESIGN.md
+
+      - name: Test (tokens contrast/CVD + 62-item Strict-CSP Chromium consumer)
+        run: pnpm test

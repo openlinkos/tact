@@ -1,0 +1,892 @@
+{
+  "$description": "Elevation & v5 5-layer top-lit hardware bezel shadows. Pure achromatic ceramic (light) and pure carbon (dark).",
+  "shadow": {
+    "$type": "shadow",
+    "xs": {
+      "$description": "Controls resting on a surface.",
+      "$value": [
+        {
+          "color": "{color.shadow-weak}",
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 1, "unit": "px" },
+          "blur": { "value": 2, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        }
+      ]
+    },
+    "sm": {
+      "$description": "Raised items: cards, active segmented pills, hovered surfaces.",
+      "$value": [
+        {
+          "color": "{color.shadow-weak}",
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 1, "unit": "px" },
+          "blur": { "value": 2, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        },
+        {
+          "color": "{color.shadow}",
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 2, "unit": "px" },
+          "blur": { "value": 6, "unit": "px" },
+          "spread": { "value": -1, "unit": "px" }
+        }
+      ]
+    },
+    "md": {
+      "$description": "Raised surfaces: feature panels and cards.",
+      "$value": [
+        {
+          "color": "{color.shadow-weak}",
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 2, "unit": "px" },
+          "blur": { "value": 4, "unit": "px" },
+          "spread": { "value": -1, "unit": "px" }
+        },
+        {
+          "color": "{color.shadow}",
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 8, "unit": "px" },
+          "blur": { "value": 20, "unit": "px" },
+          "spread": { "value": -4, "unit": "px" }
+        }
+      ]
+    },
+    "lg": {
+      "$description": "Floating surfaces: menus, popovers, toasts.",
+      "$value": [
+        {
+          "color": "{color.shadow-weak}",
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 4, "unit": "px" },
+          "blur": { "value": 10, "unit": "px" },
+          "spread": { "value": -2, "unit": "px" }
+        },
+        {
+          "color": "{color.shadow}",
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 16, "unit": "px" },
+          "blur": { "value": 36, "unit": "px" },
+          "spread": { "value": -8, "unit": "px" }
+        }
+      ]
+    },
+    "xl": {
+      "$description": "Dialogs, drawers, command palettes.",
+      "$value": [
+        {
+          "color": "{color.shadow-weak}",
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 8, "unit": "px" },
+          "blur": { "value": 16, "unit": "px" },
+          "spread": { "value": -4, "unit": "px" }
+        },
+        {
+          "color": "{color.shadow}",
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 24, "unit": "px" },
+          "blur": { "value": 56, "unit": "px" },
+          "spread": { "value": -12, "unit": "px" }
+        }
+      ]
+    },
+    "bezel-outer": {
+      "$description": "v5 5-layer top-lit hardware bezel replacing heavy 1px solid borders on L2 cards and specimen shells.",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [0, 0, 0],
+            "alpha": 0.04,
+            "hex": "#000000"
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 1, "unit": "px" },
+          "blur": { "value": 2, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [0, 0, 0],
+            "alpha": 0.03,
+            "hex": "#000000"
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 2, "unit": "px" },
+          "blur": { "value": 6, "unit": "px" },
+          "spread": { "value": -1, "unit": "px" }
+        },
+        {
+          "inset": true,
+          "color": {
+            "colorSpace": "srgb",
+            "components": [1, 1, 1],
+            "alpha": 0.9,
+            "hex": "#ffffff"
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 1, "unit": "px" },
+          "blur": { "value": 0, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        },
+        {
+          "inset": true,
+          "color": {
+            "colorSpace": "srgb",
+            "components": [0, 0, 0],
+            "alpha": 0.04,
+            "hex": "#000000"
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": -1, "unit": "px" },
+          "blur": { "value": 0, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        },
+        {
+          "inset": true,
+          "color": {
+            "colorSpace": "srgb",
+            "components": [0, 0, 0],
+            "alpha": 0.06,
+            "hex": "#000000"
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 0, "unit": "px" },
+          "blur": { "value": 0, "unit": "px" },
+          "spread": { "value": 1, "unit": "px" }
+        }
+      ],
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": [
+            {
+              "color": {
+                "colorSpace": "srgb",
+                "components": [0, 0, 0],
+                "alpha": 0.04,
+                "hex": "#000000"
+              },
+              "offsetX": { "value": 0, "unit": "px" },
+              "offsetY": { "value": 1, "unit": "px" },
+              "blur": { "value": 3, "unit": "px" },
+              "spread": { "value": 0, "unit": "px" }
+            },
+            {
+              "inset": true,
+              "color": {
+                "colorSpace": "srgb",
+                "components": [1, 1, 1],
+                "alpha": 0.04,
+                "hex": "#ffffff"
+              },
+              "offsetX": { "value": 0, "unit": "px" },
+              "offsetY": { "value": 1, "unit": "px" },
+              "blur": { "value": 0, "unit": "px" },
+              "spread": { "value": 0, "unit": "px" }
+            },
+            {
+              "inset": true,
+              "color": {
+                "colorSpace": "srgb",
+                "components": [0, 0, 0],
+                "alpha": 0.06,
+                "hex": "#000000"
+              },
+              "offsetX": { "value": 0, "unit": "px" },
+              "offsetY": { "value": 0, "unit": "px" },
+              "blur": { "value": 0, "unit": "px" },
+              "spread": { "value": 1, "unit": "px" }
+            },
+            {
+              "inset": true,
+              "color": {
+                "colorSpace": "srgb",
+                "components": [0, 0, 0],
+                "alpha": 0.06,
+                "hex": "#000000"
+              },
+              "offsetX": { "value": 0, "unit": "px" },
+              "offsetY": { "value": -1, "unit": "px" },
+              "blur": { "value": 0, "unit": "px" },
+              "spread": { "value": 0, "unit": "px" }
+            },
+            {
+              "inset": true,
+              "color": {
+                "colorSpace": "srgb",
+                "components": [0.7686, 0.7686, 0.7686],
+                "alpha": 0.07,
+                "hex": "#c4c4c4"
+              },
+              "offsetX": { "value": 0, "unit": "px" },
+              "offsetY": { "value": 0, "unit": "px" },
+              "blur": { "value": 0, "unit": "px" },
+              "spread": { "value": 1, "unit": "px" }
+            }
+          ]
+        }
+      }
+    },
+    "bezel-inner": {
+      "$description": "v5 inner recessed optical well ring nested inside double-bezel specimen cards.",
+      "$value": [
+        {
+          "inset": true,
+          "color": {
+            "colorSpace": "srgb",
+            "components": [0, 0, 0],
+            "alpha": 0.06,
+            "hex": "#000000"
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 0, "unit": "px" },
+          "blur": { "value": 0, "unit": "px" },
+          "spread": { "value": 1, "unit": "px" }
+        }
+      ],
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": [
+            {
+              "inset": true,
+              "color": {
+                "colorSpace": "srgb",
+                "components": [1, 1, 1],
+                "alpha": 0.02,
+                "hex": "#ffffff"
+              },
+              "offsetX": { "value": 0, "unit": "px" },
+              "offsetY": { "value": 0, "unit": "px" },
+              "blur": { "value": 0, "unit": "px" },
+              "spread": { "value": 1, "unit": "px" }
+            },
+            {
+              "inset": true,
+              "color": {
+                "colorSpace": "srgb",
+                "components": [0.7843, 0.7843, 0.7843],
+                "alpha": 0.1,
+                "hex": "#c8c8c8"
+              },
+              "offsetX": { "value": 0, "unit": "px" },
+              "offsetY": { "value": 0, "unit": "px" },
+              "blur": { "value": 0, "unit": "px" },
+              "spread": { "value": 1, "unit": "px" }
+            }
+          ]
+        }
+      }
+    },
+    "pill": {
+      "$description": "v5 resting top-lit hardware pill rim (borderless tactile capsule).",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [0, 0, 0],
+            "alpha": 0.04,
+            "hex": "#000000"
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 1, "unit": "px" },
+          "blur": { "value": 2, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        },
+        {
+          "inset": true,
+          "color": {
+            "colorSpace": "srgb",
+            "components": [1, 1, 1],
+            "alpha": 0.85,
+            "hex": "#ffffff"
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 1, "unit": "px" },
+          "blur": { "value": 0, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        },
+        {
+          "inset": true,
+          "color": {
+            "colorSpace": "srgb",
+            "components": [0, 0, 0],
+            "alpha": 0.06,
+            "hex": "#000000"
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 0, "unit": "px" },
+          "blur": { "value": 0, "unit": "px" },
+          "spread": { "value": 1, "unit": "px" }
+        }
+      ],
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": [
+            {
+              "color": {
+                "colorSpace": "srgb",
+                "components": [0, 0, 0],
+                "alpha": 0.24,
+                "hex": "#000000"
+              },
+              "offsetX": { "value": 0, "unit": "px" },
+              "offsetY": { "value": 1, "unit": "px" },
+              "blur": { "value": 2, "unit": "px" },
+              "spread": { "value": 0, "unit": "px" }
+            },
+            {
+              "inset": true,
+              "color": {
+                "colorSpace": "srgb",
+                "components": [1, 1, 1],
+                "alpha": 0.08,
+                "hex": "#ffffff"
+              },
+              "offsetX": { "value": 0, "unit": "px" },
+              "offsetY": { "value": 1, "unit": "px" },
+              "blur": { "value": 0, "unit": "px" },
+              "spread": { "value": 0, "unit": "px" }
+            },
+            {
+              "inset": true,
+              "color": {
+                "colorSpace": "srgb",
+                "components": [1, 1, 1],
+                "alpha": 0.06,
+                "hex": "#ffffff"
+              },
+              "offsetX": { "value": 0, "unit": "px" },
+              "offsetY": { "value": 0, "unit": "px" },
+              "blur": { "value": 0, "unit": "px" },
+              "spread": { "value": 1, "unit": "px" }
+            }
+          ]
+        }
+      }
+    },
+    "pill-active": {
+      "$description": "v5 active/selected top-lit catchlight pill rim for segmented thumbs and active filter chips.",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [0, 0, 0],
+            "alpha": 0.07,
+            "hex": "#000000"
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 1, "unit": "px" },
+          "blur": { "value": 3, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        },
+        {
+          "inset": true,
+          "color": {
+            "colorSpace": "srgb",
+            "components": [1, 1, 1],
+            "alpha": 0.95,
+            "hex": "#ffffff"
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 1, "unit": "px" },
+          "blur": { "value": 0, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        },
+        {
+          "inset": true,
+          "color": {
+            "colorSpace": "srgb",
+            "components": [0, 0, 0],
+            "alpha": 0.07,
+            "hex": "#000000"
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 0, "unit": "px" },
+          "blur": { "value": 0, "unit": "px" },
+          "spread": { "value": 1, "unit": "px" }
+        }
+      ],
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": [
+            {
+              "color": {
+                "colorSpace": "srgb",
+                "components": [0, 0, 0],
+                "alpha": 0.32,
+                "hex": "#000000"
+              },
+              "offsetX": { "value": 0, "unit": "px" },
+              "offsetY": { "value": 1, "unit": "px" },
+              "blur": { "value": 2, "unit": "px" },
+              "spread": { "value": 0, "unit": "px" }
+            },
+            {
+              "inset": true,
+              "color": {
+                "colorSpace": "srgb",
+                "components": [1, 1, 1],
+                "alpha": 0.14,
+                "hex": "#ffffff"
+              },
+              "offsetX": { "value": 0, "unit": "px" },
+              "offsetY": { "value": 1, "unit": "px" },
+              "blur": { "value": 0, "unit": "px" },
+              "spread": { "value": 0, "unit": "px" }
+            },
+            {
+              "inset": true,
+              "color": {
+                "colorSpace": "srgb",
+                "components": [1, 1, 1],
+                "alpha": 0.1,
+                "hex": "#ffffff"
+              },
+              "offsetX": { "value": 0, "unit": "px" },
+              "offsetY": { "value": 0, "unit": "px" },
+              "blur": { "value": 0, "unit": "px" },
+              "spread": { "value": 1, "unit": "px" }
+            }
+          ]
+        }
+      }
+    },
+    "inspector": {
+      "$description": "v5 L3 studio inspector rail elevation + top-lit hardware inset ring.",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [0, 0, 0],
+            "alpha": 0.04,
+            "hex": "#000000"
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 1, "unit": "px" },
+          "blur": { "value": 2, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [0, 0, 0],
+            "alpha": 0.06,
+            "hex": "#000000"
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 4, "unit": "px" },
+          "blur": { "value": 14, "unit": "px" },
+          "spread": { "value": -4, "unit": "px" }
+        },
+        {
+          "inset": true,
+          "color": {
+            "colorSpace": "srgb",
+            "components": [1, 1, 1],
+            "alpha": 0.9,
+            "hex": "#ffffff"
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 1, "unit": "px" },
+          "blur": { "value": 0, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        },
+        {
+          "inset": true,
+          "color": {
+            "colorSpace": "srgb",
+            "components": [0, 0, 0],
+            "alpha": 0.06,
+            "hex": "#000000"
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 0, "unit": "px" },
+          "blur": { "value": 0, "unit": "px" },
+          "spread": { "value": 1, "unit": "px" }
+        }
+      ],
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": [
+            {
+              "color": {
+                "colorSpace": "srgb",
+                "components": [0, 0, 0],
+                "alpha": 0.28,
+                "hex": "#000000"
+              },
+              "offsetX": { "value": 0, "unit": "px" },
+              "offsetY": { "value": 1, "unit": "px" },
+              "blur": { "value": 3, "unit": "px" },
+              "spread": { "value": 0, "unit": "px" }
+            },
+            {
+              "color": {
+                "colorSpace": "srgb",
+                "components": [0, 0, 0],
+                "alpha": 0.42,
+                "hex": "#000000"
+              },
+              "offsetX": { "value": 0, "unit": "px" },
+              "offsetY": { "value": 8, "unit": "px" },
+              "blur": { "value": 24, "unit": "px" },
+              "spread": { "value": -8, "unit": "px" }
+            },
+            {
+              "inset": true,
+              "color": {
+                "colorSpace": "srgb",
+                "components": [1, 1, 1],
+                "alpha": 0.05,
+                "hex": "#ffffff"
+              },
+              "offsetX": { "value": 0, "unit": "px" },
+              "offsetY": { "value": 1, "unit": "px" },
+              "blur": { "value": 0, "unit": "px" },
+              "spread": { "value": 0, "unit": "px" }
+            },
+            {
+              "inset": true,
+              "color": {
+                "colorSpace": "srgb",
+                "components": [1, 1, 1],
+                "alpha": 0.06,
+                "hex": "#ffffff"
+              },
+              "offsetX": { "value": 0, "unit": "px" },
+              "offsetY": { "value": 0, "unit": "px" },
+              "blur": { "value": 0, "unit": "px" },
+              "spread": { "value": 1, "unit": "px" }
+            }
+          ]
+        }
+      }
+    },
+    "floating": {
+      "$description": "v5 L4 floating popover, menu, dialog, and dock elevation + top-lit hardware inset ring.",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [0, 0, 0],
+            "alpha": 0.05,
+            "hex": "#000000"
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 1, "unit": "px" },
+          "blur": { "value": 3, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [0, 0, 0],
+            "alpha": 0.1,
+            "hex": "#000000"
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 12, "unit": "px" },
+          "blur": { "value": 32, "unit": "px" },
+          "spread": { "value": -8, "unit": "px" }
+        },
+        {
+          "inset": true,
+          "color": {
+            "colorSpace": "srgb",
+            "components": [1, 1, 1],
+            "alpha": 0.95,
+            "hex": "#ffffff"
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 1, "unit": "px" },
+          "blur": { "value": 0, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        },
+        {
+          "inset": true,
+          "color": {
+            "colorSpace": "srgb",
+            "components": [0, 0, 0],
+            "alpha": 0.07,
+            "hex": "#000000"
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 0, "unit": "px" },
+          "blur": { "value": 0, "unit": "px" },
+          "spread": { "value": 1, "unit": "px" }
+        }
+      ],
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": [
+            {
+              "color": {
+                "colorSpace": "srgb",
+                "components": [0, 0, 0],
+                "alpha": 0.44,
+                "hex": "#000000"
+              },
+              "offsetX": { "value": 0, "unit": "px" },
+              "offsetY": { "value": 2, "unit": "px" },
+              "blur": { "value": 6, "unit": "px" },
+              "spread": { "value": 0, "unit": "px" }
+            },
+            {
+              "color": {
+                "colorSpace": "srgb",
+                "components": [0, 0, 0],
+                "alpha": 0.64,
+                "hex": "#000000"
+              },
+              "offsetX": { "value": 0, "unit": "px" },
+              "offsetY": { "value": 16, "unit": "px" },
+              "blur": { "value": 40, "unit": "px" },
+              "spread": { "value": -10, "unit": "px" }
+            },
+            {
+              "inset": true,
+              "color": {
+                "colorSpace": "srgb",
+                "components": [1, 1, 1],
+                "alpha": 0.09,
+                "hex": "#ffffff"
+              },
+              "offsetX": { "value": 0, "unit": "px" },
+              "offsetY": { "value": 1, "unit": "px" },
+              "blur": { "value": 0, "unit": "px" },
+              "spread": { "value": 0, "unit": "px" }
+            },
+            {
+              "inset": true,
+              "color": {
+                "colorSpace": "srgb",
+                "components": [1, 1, 1],
+                "alpha": 0.08,
+                "hex": "#ffffff"
+              },
+              "offsetX": { "value": 0, "unit": "px" },
+              "offsetY": { "value": 0, "unit": "px" },
+              "blur": { "value": 0, "unit": "px" },
+              "spread": { "value": 1, "unit": "px" }
+            }
+          ]
+        }
+      }
+    },
+    "recessed": {
+      "$description": "L1 recessed wells: segmented control tracks, code wells, and inset fields.",
+      "$value": [
+        {
+          "inset": true,
+          "color": {
+            "colorSpace": "srgb",
+            "components": [0, 0, 0],
+            "alpha": 0.05,
+            "hex": "#000000"
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 1, "unit": "px" },
+          "blur": { "value": 2, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        }
+      ],
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": [
+            {
+              "inset": true,
+              "color": {
+                "colorSpace": "srgb",
+                "components": [0, 0, 0],
+                "alpha": 0.36,
+                "hex": "#000000"
+              },
+              "offsetX": { "value": 0, "unit": "px" },
+              "offsetY": { "value": 1, "unit": "px" },
+              "blur": { "value": 3, "unit": "px" },
+              "spread": { "value": 0, "unit": "px" }
+            }
+          ]
+        }
+      }
+    },
+    "glass": {
+      "$description": "L3/L4 floating overlay depth shadow for headers, popovers, menus, and toasts.",
+      "$value": "{shadow.floating}"
+    },
+    "modal": {
+      "$description": "L4 modal overlay key + ambient shadow for dialogs, drawers, and command palettes.",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [0, 0, 0],
+            "alpha": 0.06,
+            "hex": "#000000"
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 2, "unit": "px" },
+          "blur": { "value": 6, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [0, 0, 0],
+            "alpha": 0.13,
+            "hex": "#000000"
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 20, "unit": "px" },
+          "blur": { "value": 48, "unit": "px" },
+          "spread": { "value": -14, "unit": "px" }
+        }
+      ],
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": [
+            {
+              "color": {
+                "colorSpace": "srgb",
+                "components": [0, 0, 0],
+                "alpha": 0.48,
+                "hex": "#000000"
+              },
+              "offsetX": { "value": 0, "unit": "px" },
+              "offsetY": { "value": 2, "unit": "px" },
+              "blur": { "value": 4, "unit": "px" },
+              "spread": { "value": 0, "unit": "px" }
+            },
+            {
+              "color": {
+                "colorSpace": "srgb",
+                "components": [0, 0, 0],
+                "alpha": 0.68,
+                "hex": "#000000"
+              },
+              "offsetX": { "value": 0, "unit": "px" },
+              "offsetY": { "value": 24, "unit": "px" },
+              "blur": { "value": 64, "unit": "px" },
+              "spread": { "value": -14, "unit": "px" }
+            }
+          ]
+        }
+      }
+    },
+    "card": {
+      "$description": "Opaque L2 content card elevation: aliases v5 5-layer top-lit hardware bezel.",
+      "$value": "{shadow.bezel-outer}"
+    },
+    "card-elevated": {
+      "$description": "Opaque L3 raised panel shadow with top-lit pure-carbon / ceramic hardware separation.",
+      "$value": "{shadow.inspector}"
+    },
+    "segment-thumb": {
+      "$description": "Crisp neutral segmented control thumb elevation in light ceramic and dark carbon modes.",
+      "$value": "{shadow.pill-active}"
+    },
+    "input": {
+      "$description": "Subtle recessed writable field shadow.",
+      "$value": [
+        {
+          "inset": true,
+          "color": {
+            "colorSpace": "srgb",
+            "components": [0, 0, 0],
+            "alpha": 0.04,
+            "hex": "#000000"
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 1, "unit": "px" },
+          "blur": { "value": 2, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        }
+      ],
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": [
+            {
+              "inset": true,
+              "color": {
+                "colorSpace": "srgb",
+                "components": [0, 0, 0],
+                "alpha": 0.36,
+                "hex": "#000000"
+              },
+              "offsetX": { "value": 0, "unit": "px" },
+              "offsetY": { "value": 1, "unit": "px" },
+              "blur": { "value": 2, "unit": "px" },
+              "spread": { "value": 0, "unit": "px" }
+            }
+          ]
+        }
+      }
+    },
+    "control": {
+      "$description": "Matte secondary control resting shadow + 1px inner top rim (aliases v5 pill rim).",
+      "$value": "{shadow.pill}"
+    },
+    "control-solid": {
+      "$description": "Restrained matte solid primary/danger button elevation with crisp 1px top inner rim and zero neon halo.",
+      "$value": [
+        {
+          "inset": true,
+          "color": {
+            "colorSpace": "srgb",
+            "components": [1, 1, 1],
+            "alpha": 0.22,
+            "hex": "#ffffff"
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 1, "unit": "px" },
+          "blur": { "value": 0, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [0, 0, 0],
+            "alpha": 0.12,
+            "hex": "#000000"
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 1, "unit": "px" },
+          "blur": { "value": 2, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        }
+      ],
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": [
+            {
+              "inset": true,
+              "color": {
+                "colorSpace": "srgb",
+                "components": [1, 1, 1],
+                "alpha": 0.18,
+                "hex": "#ffffff"
+              },
+              "offsetX": { "value": 0, "unit": "px" },
+              "offsetY": { "value": 1, "unit": "px" },
+              "blur": { "value": 0, "unit": "px" },
+              "spread": { "value": 0, "unit": "px" }
+            },
+            {
+              "color": {
+                "colorSpace": "srgb",
+                "components": [0, 0, 0],
+                "alpha": 0.4,
+                "hex": "#000000"
+              },
+              "offsetX": { "value": 0, "unit": "px" },
+              "offsetY": { "value": 1, "unit": "px" },
+              "blur": { "value": 2, "unit": "px" },
+              "spread": { "value": 0, "unit": "px" }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

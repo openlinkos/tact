@@ -1,0 +1,64 @@
+{
+  "$description": "Motion. Every animation stops for users who prefer reduced motion.",
+  "duration": {
+    "$type": "duration",
+    "instant": {
+      "$value": {
+        "value": 80,
+        "unit": "ms"
+      },
+      "$description": "Micro-press and focus border response."
+    },
+    "fast": {
+      "$value": {
+        "value": 120,
+        "unit": "ms"
+      },
+      "$description": "Hover, toggle, and pill feedback."
+    },
+    "normal": {
+      "$value": {
+        "value": 180,
+        "unit": "ms"
+      },
+      "$description": "Small elements entering: menus, popovers."
+    },
+    "slow": {
+      "$value": {
+        "value": 260,
+        "unit": "ms"
+      },
+      "$description": "Larger elements: dialogs, drawers, toasts."
+    },
+    "slower": {
+      "$value": {
+        "value": 400,
+        "unit": "ms"
+      },
+      "$description": "Content and data arriving: a page's content, bars and meters drawing in."
+    }
+  },
+  "ease": {
+    "$type": "cubicBezier",
+    "standard": {
+      "$value": [0.22, 1, 0.36, 1],
+      "$description": "Moves within the screen (smooth physical deceleration)."
+    },
+    "enter": {
+      "$value": [0.16, 1, 0.3, 1],
+      "$description": "Elements entering (fast initial pull, soft magnetic settle)."
+    },
+    "exit": {
+      "$value": [0.22, 1, 0.36, 1],
+      "$description": "Elements leaving (fast ease-out, never ease-in)."
+    },
+    "move": {
+      "$value": [0.45, 0, 0.2, 1],
+      "$description": "On-screen repositioning and morph transitions."
+    },
+    "spring": {
+      "$value": [0.34, 1.12, 0.64, 1],
+      "$description": "Restrained tactile micro-bounce (y2 <= 1.15) for switches and physical micro-controls."
+    }
+  }
+}

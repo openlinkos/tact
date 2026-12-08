@@ -1,0 +1,640 @@
+@import "@/styles/openlinkos.css";
+
+@layer components {
+  /* Dual-Polarity Pure-Carbon (#121212) / Pure-Ceramic (#f6f6f6) Canvas */
+  .ol-cosmic-stage {
+    position: relative;
+    background-color: var(--ol-surface-canvas, var(--ol-color-bg));
+  }
+
+  /* Seamless Borderless 68px Header (zero bottom divider line) */
+  .ol-showcase-header {
+    border: 0;
+    background-color: color-mix(
+      in srgb,
+      var(--ol-surface-canvas, var(--ol-color-bg)) 88%,
+      transparent
+    );
+    -webkit-backdrop-filter: blur(var(--ol-glass-clear-blur));
+    backdrop-filter: blur(var(--ol-glass-clear-blur));
+  }
+
+  /* Opaque Borderless 5-Layer Top-Lit Hardware Bezel Card (zero backdrop-filter) */
+  .ol-gallery-card {
+    position: relative;
+    border: 0;
+    border-radius: var(--ol-radius-bezel-outer, 24px);
+    background-color: var(--ol-surface-card, var(--ol-color-surface));
+    box-shadow: var(--ol-shadow-bezel-outer, var(--ol-shadow-card));
+    overflow: clip;
+  }
+
+  /* Scoped Pure-Carbon Darkroom Panel (Split-Screen Auth & isolated optical dust chamber) */
+  .ol-obsidian-panel {
+    position: relative;
+    overflow: clip;
+    background-color: var(--ol-surface-well, var(--ol-color-brand-panel));
+    background-image: radial-gradient(
+      520px 320px at 22% 10%,
+      var(--ol-color-gray-alpha-2),
+      transparent 72%
+    );
+    box-shadow: var(--ol-shadow-bezel-inner, inset 0 1px 0 var(--ol-color-highlight));
+  }
+
+  /* Architectural dot-grid canvas strictly for /methodology geometry & lighting diagrams */
+  .ol-preview-canvas {
+    border: 0;
+    background-color: var(--ol-surface-stage, var(--ol-color-bg-subtle));
+    background-image: radial-gradient(var(--ol-color-gray-alpha-3) 1px, transparent 1px);
+    background-size: 16px 16px;
+    box-shadow: var(--ol-shadow-bezel-inner, none);
+  }
+
+  /* Contained refraction mesh backdrop strictly inside /methodology Material Inspector stage */
+  .ol-optical-backdrop {
+    position: relative;
+    overflow: clip;
+    background-color: var(--ol-surface-stage, var(--ol-color-bg-subtle));
+    background-image:
+      radial-gradient(
+        380px 280px at 14% 20%,
+        color-mix(in srgb, var(--ol-color-aurora-a) 34%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        360px 260px at 86% 20%,
+        color-mix(in srgb, var(--ol-color-aurora-b) 28%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        380px 260px at 54% 90%,
+        color-mix(in srgb, var(--ol-color-aurora-c) 24%, transparent),
+        transparent 72%
+      ),
+      radial-gradient(var(--ol-color-gray-alpha-3) 1px, transparent 1px);
+    background-size:
+      100% 100%,
+      100% 100%,
+      100% 100%,
+      18px 18px;
+  }
+
+  /* Optical button padding specimens for Typography & Proportion Lab */
+  :where(.ol-optical-btn-symmetric) {
+    padding-inline: 0.5rem;
+    padding-block: 0.5rem;
+  }
+
+  :where(.ol-optical-btn-asymmetric) {
+    padding-inline: var(--ol-space-3-5);
+    padding-block: var(--ol-space-2);
+  }
+
+  /* Borderless Matte Code & Prompt Well */
+  .ol-code-panel {
+    border: 0;
+    background-color: var(--ol-surface-stage, var(--ol-color-bg-subtle));
+    color: var(--ol-color-fg);
+    box-shadow: var(--ol-shadow-bezel-inner, var(--ol-shadow-recessed));
+  }
+
+  /* Subtle Borderless Active Primary Navigation Pill (constant font-weight: 500) */
+  .ol-nav-active {
+    border: 0;
+    background-color: var(--ol-surface-pill-subtle-hover, var(--ol-color-gray-alpha-2));
+    color: var(--ol-color-fg);
+  }
+
+  /* Compact 28px Centered Hero Counter Pill (borderless pure-carbon/ceramic) */
+  .ol-eyebrow-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-block-size: 28px;
+    border: 0;
+    border-radius: var(--ol-radius-full);
+    background-color: var(--ol-surface-pill-subtle, var(--ol-color-surface));
+    padding: 0.25rem 0.85rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--ol-color-fg-muted);
+    box-shadow: var(--ol-shadow-pill, none);
+  }
+
+  /* Borderless 36px Header Utility Pill (Search ⌘K & Appearance Popover) */
+  .ol-header-pill {
+    border: 0;
+    border-radius: var(--ol-radius-full);
+    background-color: var(--ol-surface-pill-subtle, var(--ol-color-gray-alpha-1));
+    color: var(--ol-color-fg-muted);
+    box-shadow: var(--ol-shadow-pill, none);
+    transition:
+      background-color var(--ol-duration-fast) var(--ol-ease-standard),
+      color var(--ol-duration-fast) var(--ol-ease-standard),
+      transform var(--ol-duration-fast) var(--ol-ease-enter);
+  }
+
+  .ol-header-pill:hover {
+    background-color: var(--ol-surface-pill-subtle-hover, var(--ol-color-gray-alpha-2));
+    color: var(--ol-color-fg);
+  }
+
+  .ol-header-pill:active {
+    transform: scale(0.98);
+  }
+
+  /* Borderless 6-Jewel Accent Chip inside Appearance Popover & Studio */
+  .ol-jewel-chip {
+    border: 0;
+    border-radius: var(--ol-radius-full);
+    background-color: var(--ol-surface-pill-subtle, var(--ol-color-surface));
+    color: var(--ol-color-fg-muted);
+    box-shadow: var(--ol-shadow-pill, none);
+    transition:
+      background-color var(--ol-duration-fast) var(--ol-ease-standard),
+      color var(--ol-duration-fast) var(--ol-ease-standard),
+      box-shadow var(--ol-duration-fast) var(--ol-ease-standard);
+  }
+
+  /* Guarantee flex centering on every pill chip across anchors and buttons */
+  .ol-pill-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ol-jewel-chip:hover {
+    background-color: var(--ol-surface-pill-subtle-hover, var(--ol-color-fill-subtle));
+    color: var(--ol-color-fg);
+  }
+
+  .ol-jewel-chip[aria-pressed="true"] {
+    background-color: var(--ol-surface-pill-active, var(--ol-color-surface-elevated));
+    color: var(--ol-color-fg);
+    box-shadow: var(--ol-shadow-pill-active, var(--ol-shadow-segment-thumb));
+  }
+
+  /* 130×130px Pure-Object Concentric Double-Bezel Hero Floating Tile (libraries.dev) */
+  .ol-hero-tile {
+    position: relative;
+    display: block;
+    inline-size: 130px;
+    block-size: 130px;
+    padding: 11px;
+    border: 0;
+    border-radius: var(--ol-radius-bezel-outer, 24px);
+    background-color: var(--ol-surface-card, var(--ol-color-surface));
+    box-shadow: var(--ol-shadow-bezel-outer, var(--ol-shadow-card));
+    cursor: pointer;
+    transition:
+      background-color var(--ol-duration-fast) var(--ol-ease-standard),
+      transform var(--ol-duration-normal) var(--ol-ease-enter),
+      box-shadow var(--ol-duration-fast) var(--ol-ease-standard);
+  }
+
+  .ol-hero-tile:hover {
+    background-color: var(--ol-surface-card-hover, var(--ol-color-surface-elevated));
+    transform: translate3d(0, -3px, 0);
+  }
+
+  .ol-hero-tile:active {
+    transform: translate3d(0, -1px, 0) scale(0.985);
+  }
+
+  .ol-hero-tile-well {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 100%;
+    block-size: 100%;
+    border: 0;
+    border-radius: var(--ol-radius-bezel-inner, 14px);
+    background-color: var(--ol-surface-well, var(--ol-color-chamber));
+    box-shadow: var(--ol-shadow-bezel-inner, var(--ol-shadow-recessed));
+    overflow: clip;
+  }
+
+  /* Hover/focus-only 28px floating pill label below hero tile (zero text visible at rest) */
+  .ol-hero-tile-pill {
+    position: absolute;
+    inset-block-start: calc(100% + 12px);
+    inset-inline-start: 50%;
+    z-index: 20;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 28px;
+    padding-inline: 0.75rem;
+    border: 0;
+    border-radius: var(--ol-radius-full);
+    background-color: var(--ol-surface-floating, var(--ol-color-surface-overlay));
+    color: var(--ol-color-fg);
+    font-size: 0.75rem;
+    font-weight: 500;
+    white-space: nowrap;
+    box-shadow: var(--ol-shadow-floating, var(--ol-shadow-pill-active));
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(-50%, -4px, 0);
+    transition:
+      opacity var(--ol-duration-fast) var(--ol-ease-standard),
+      transform var(--ol-duration-fast) var(--ol-ease-enter);
+  }
+
+  .ol-hero-tile:hover .ol-hero-tile-pill,
+  .ol-hero-tile:focus-visible .ol-hero-tile-pill {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0);
+  }
+
+  /* Transitions.dev × Skiper UI Specimen Card Icon Tile */
+  .ol-specimen-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 40px;
+    block-size: 40px;
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 12px;
+    background-color: var(--ol-surface-well, var(--ol-color-bg-subtle));
+    color: var(--ol-color-fg-muted);
+    box-shadow: var(--ol-shadow-bezel-inner, var(--ol-shadow-pill));
+  }
+
+  /* Borderless Registry Sidebar Item & 26x26 Hardware Icon Tile */
+  .ol-sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    inline-size: 100%;
+    min-block-size: 40px;
+    padding: 0.375rem 0.625rem;
+    border: 0;
+    border-radius: 12px;
+    background-color: transparent;
+    color: var(--ol-color-fg-muted);
+    text-align: left;
+    cursor: pointer;
+    transition:
+      background-color var(--ol-duration-fast) var(--ol-ease-standard),
+      color var(--ol-duration-fast) var(--ol-ease-standard);
+  }
+
+  .ol-sidebar-item:hover {
+    background-color: var(--ol-surface-pill-subtle, var(--ol-color-gray-alpha-1));
+    color: var(--ol-color-fg);
+  }
+
+  .ol-sidebar-item[aria-current="true"] {
+    background-color: var(--ol-surface-pill-subtle-hover, var(--ol-color-gray-alpha-2));
+    color: var(--ol-color-fg);
+  }
+
+  .ol-sidebar-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 26px;
+    block-size: 26px;
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 7px;
+    background-color: var(--ol-surface-pill-subtle, var(--ol-color-gray-alpha-1));
+    color: var(--ol-color-fg-muted);
+    box-shadow: var(--ol-shadow-pill, none);
+  }
+
+  .ol-sidebar-item[aria-current="true"] .ol-sidebar-icon {
+    background-color: var(--ol-surface-pill-active, var(--ol-color-gray-alpha-3));
+    color: var(--ol-color-fg);
+    box-shadow: var(--ol-shadow-pill-active, none);
+  }
+
+  /* Subtle Recessed Section Separator (replaces heavy 1px border dividers) */
+  .ol-hairline-top {
+    box-shadow: inset 0 1px 0 var(--ol-color-gray-alpha-2);
+  }
+
+  .ol-hairline-bottom {
+    box-shadow: inset 0 -1px 0 var(--ol-color-gray-alpha-2);
+  }
+
+  /* Floating Bottom Utility Dock (Skiper UI × SmoothUI) */
+  .ol-showcase-dock {
+    max-inline-size: calc(100vw - 24px);
+    padding: 4px;
+  }
+
+  .ol-dock-divider {
+    inline-size: 1px;
+    block-size: 16px;
+    background-color: var(--ol-color-gray-alpha-3);
+    flex-shrink: 0;
+  }
+
+  /* Zero-jump scoped scroll panes (behavior/stability.md Tier C) */
+  .ol-scroll-stable {
+    scrollbar-gutter: stable;
+    overscroll-behavior-y: contain;
+  }
+
+  /* Split Studio Locked 380px Matte Stage & 380px Inspector Rail */
+  .ol-studio-chamber {
+    block-size: 380px;
+    min-block-size: 380px;
+    max-block-size: 380px;
+  }
+
+  .ol-studio-inspector {
+    block-size: 380px;
+    min-block-size: 380px;
+    max-block-size: 380px;
+  }
+
+  /* Stabilized Gallery Floor */
+  .ol-bento-stage {
+    min-block-size: 344px;
+  }
+
+  /* Strict-CSP SpringCurve Live Physics Track SVG Tokens */
+  .ol-spring-track-rail {
+    fill: var(--ol-surface-well, var(--ol-color-bg-subtle));
+    stroke: var(--ol-color-gray-alpha-3);
+    stroke-width: 1;
+  }
+
+  .ol-spring-track-target {
+    stroke: var(--ol-color-gray-alpha-4);
+    stroke-width: 1;
+    stroke-dasharray: 3 3;
+  }
+
+  .ol-spring-track-puck {
+    fill: var(--ol-color-fg);
+  }
+
+  .ol-spring-track-puck[data-tone="accent"] {
+    fill: var(--ol-color-accent-solid);
+  }
+}
+
+/* Interactive reduced-transparency simulation class inside Material Inspector */
+.ol-preview-reduced-transparency .ol-glass-clear,
+.ol-preview-reduced-transparency .ol-glass-regular,
+.ol-preview-reduced-transparency .ol-surface-card,
+.ol-preview-reduced-transparency [data-ol-glass="clear"],
+.ol-preview-reduced-transparency [data-ol-glass="regular"] {
+  background-color: var(--ol-color-surface);
+  border-color: var(--ol-color-border-strong);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.ol-preview-reduced-transparency .ol-glass-thick,
+.ol-preview-reduced-transparency .ol-surface-elevated,
+.ol-preview-reduced-transparency [data-ol-glass="thick"] {
+  background-color: var(--ol-color-surface-overlay);
+  border-color: var(--ol-color-border-strong);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.ol-preview-reduced-transparency .ol-surface-card::before,
+.ol-preview-reduced-transparency .ol-surface-card::after,
+.ol-preview-reduced-transparency .ol-glass-clear::before,
+.ol-preview-reduced-transparency .ol-glass-clear::after,
+.ol-preview-reduced-transparency .ol-glass-regular::before,
+.ol-preview-reduced-transparency .ol-glass-regular::after,
+.ol-preview-reduced-transparency .ol-glass-thick::before,
+.ol-preview-reduced-transparency .ol-glass-thick::after {
+  display: none;
+}
+
+/* Extended Concentricity Lab radius & inset hooks (12..28px, inset 2..24px, zero inline style) */
+.ol-concentric-parent[data-ol-radius-px="12"] {
+  --ol-r-outer: 0.75rem;
+}
+
+.ol-concentric-parent[data-ol-radius-px="16"] {
+  --ol-r-outer: 1rem;
+}
+
+.ol-concentric-parent[data-ol-radius-px="20"] {
+  --ol-r-outer: 1.25rem;
+}
+
+.ol-concentric-parent[data-ol-radius-px="24"] {
+  --ol-r-outer: 1.5rem;
+}
+
+.ol-concentric-parent[data-ol-radius-px="28"] {
+  --ol-r-outer: 1.75rem;
+}
+
+.ol-concentric-parent[data-ol-inset-px="2"] {
+  --ol-r-inset: 0.125rem;
+}
+
+.ol-concentric-parent[data-ol-inset-px="3"] {
+  --ol-r-inset: 0.1875rem;
+}
+
+.ol-concentric-parent[data-ol-inset-px="4"] {
+  --ol-r-inset: 0.25rem;
+}
+
+.ol-concentric-parent[data-ol-inset-px="5"] {
+  --ol-r-inset: 0.3125rem;
+}
+
+.ol-concentric-parent[data-ol-inset-px="6"] {
+  --ol-r-inset: 0.375rem;
+}
+
+.ol-concentric-parent[data-ol-inset-px="7"] {
+  --ol-r-inset: 0.4375rem;
+}
+
+.ol-concentric-parent[data-ol-inset-px="8"] {
+  --ol-r-inset: 0.5rem;
+}
+
+.ol-concentric-parent[data-ol-inset-px="9"] {
+  --ol-r-inset: 0.5625rem;
+}
+
+.ol-concentric-parent[data-ol-inset-px="10"] {
+  --ol-r-inset: 0.625rem;
+}
+
+.ol-concentric-parent[data-ol-inset-px="11"] {
+  --ol-r-inset: 0.6875rem;
+}
+
+.ol-concentric-parent[data-ol-inset-px="12"] {
+  --ol-r-inset: 0.75rem;
+}
+
+.ol-concentric-parent[data-ol-inset-px="13"] {
+  --ol-r-inset: 0.8125rem;
+}
+
+.ol-concentric-parent[data-ol-inset-px="14"] {
+  --ol-r-inset: 0.875rem;
+}
+
+.ol-concentric-parent[data-ol-inset-px="15"] {
+  --ol-r-inset: 0.9375rem;
+}
+
+.ol-concentric-parent[data-ol-inset-px="16"] {
+  --ol-r-inset: 1rem;
+}
+
+.ol-concentric-parent[data-ol-inset-px="17"] {
+  --ol-r-inset: 1.0625rem;
+}
+
+.ol-concentric-parent[data-ol-inset-px="18"] {
+  --ol-r-inset: 1.125rem;
+}
+
+.ol-concentric-parent[data-ol-inset-px="19"] {
+  --ol-r-inset: 1.1875rem;
+}
+
+.ol-concentric-parent[data-ol-inset-px="20"] {
+  --ol-r-inset: 1.25rem;
+}
+
+.ol-concentric-parent[data-ol-inset-px="21"] {
+  --ol-r-inset: 1.3125rem;
+}
+
+.ol-concentric-parent[data-ol-inset-px="22"] {
+  --ol-r-inset: 1.375rem;
+}
+
+.ol-concentric-parent[data-ol-inset-px="23"] {
+  --ol-r-inset: 1.4375rem;
+}
+
+.ol-concentric-parent[data-ol-inset-px="24"] {
+  --ol-r-inset: 1.5rem;
+}
+
+.ol-concentric-naive {
+  border-radius: var(--ol-r-outer, var(--ol-radius-frame));
+}
+
+.ol-skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 60;
+  padding: 6px 14px;
+  border-radius: var(--ol-radius-full);
+  background-color: var(--ol-color-accent-solid);
+  color: var(--ol-color-accent-on-solid);
+  font-size: var(--ol-font-size-sm);
+  font-weight: 500;
+}
+
+.ol-skip-link:focus {
+  top: 12px;
+}
+
+/* Curated 6-Jewel Optical Swatch Tokens (zero raw hex literals) */
+.ol-swatch-cobalt {
+  background-color: var(--ol-color-jewel-cobalt-solid);
+}
+
+.ol-swatch-iris {
+  background-color: var(--ol-color-jewel-iris-solid);
+}
+
+.ol-swatch-amethyst {
+  background-color: var(--ol-color-jewel-amethyst-solid);
+}
+
+.ol-swatch-cerulean {
+  background-color: var(--ol-color-jewel-cerulean-solid);
+}
+
+.ol-swatch-solar {
+  background-color: var(--ol-color-jewel-solar-solid);
+}
+
+.ol-swatch-crimson {
+  background-color: var(--ol-color-jewel-crimson-solid);
+}
+
+/* Reduced transparency, high-contrast & forced-colors accessibility fallbacks */
+@media (prefers-reduced-transparency: reduce) {
+  .ol-showcase-header {
+    background-color: var(--ol-surface-canvas, var(--ol-color-bg));
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .ol-dock-floating {
+    background-color: var(--ol-surface-floating, var(--ol-color-surface-overlay));
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .ol-header-pill {
+    background-color: var(--ol-surface-card, var(--ol-color-surface));
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .ol-glass-selected {
+    background-color: var(--ol-color-accent-bg);
+    border-color: var(--ol-color-accent-solid);
+  }
+}
+
+@media (prefers-contrast: more) {
+  .ol-gallery-card,
+  .ol-eyebrow-pill,
+  .ol-header-pill,
+  .ol-jewel-chip,
+  .ol-code-panel,
+  .ol-hero-tile,
+  .ol-hero-tile-well,
+  .ol-hero-tile-pill,
+  .ol-specimen-icon {
+    border-style: solid;
+    border-width: var(--ol-border-width, 2px);
+    border-color: var(--ol-color-border-input);
+  }
+}
+
+@media (forced-colors: active) {
+  .ol-gallery-card,
+  .ol-eyebrow-pill,
+  .ol-header-pill,
+  .ol-jewel-chip,
+  .ol-code-panel,
+  .ol-hero-tile,
+  .ol-hero-tile-well,
+  .ol-hero-tile-pill,
+  .ol-sidebar-item[aria-current="true"] {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto;
+    transition-duration: 0.01ms;
+    animation-duration: 0.01ms;
+  }
+}

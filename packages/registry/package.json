@@ -1,0 +1,56 @@
+{
+  "name": "@openlinkos/tact-registry",
+  "version": "0.1.0",
+  "private": true,
+  "description": "shadcn-compatible Strict-CSP source registry for Tact React 19, Tailwind CSS v4, and Base UI components.",
+  "license": "MIT",
+  "author": "OpenLinkOS",
+  "homepage": "https://tact.openlinkos.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/openlinkos/tact.git",
+    "directory": "packages/registry"
+  },
+  "type": "module",
+  "files": [
+    "dist",
+    "src"
+  ],
+  "exports": {
+    "./r/registry.json": "./dist/r/registry.json",
+    "./r/*": "./dist/r/*",
+    "./styles/openlinkos.css": "./src/styles/openlinkos.css",
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "node": ">=22.20"
+  },
+  "scripts": {
+    "build": "node scripts/build.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run test"
+  },
+  "dependencies": {
+    "@openlinkos/tact-tokens": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@base-ui/react": "1.9.0",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "clsx": "2.1.1",
+    "lucide-react": "1.87.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwind-merge": "3.7.3",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.0.2",
+    "vite": "8.3.4"
+  }
+}

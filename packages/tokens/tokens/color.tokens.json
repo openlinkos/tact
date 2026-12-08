@@ -1,0 +1,1245 @@
+{
+  "$description": "Semantic colours. $value is light mode; com.openlinkos.dark is dark mode.",
+  "color": {
+    "$type": "color",
+    "chamber": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0627, 0.0627, 0.0627],
+        "hex": "#101010"
+      },
+      "$description": "L-1 constant recessed Pure-Carbon Optical Chamber substrate for isolated optical showcases."
+    },
+    "shell": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9216, 0.9216, 0.9216],
+        "hex": "#ebebeb"
+      },
+      "$description": "L1- / L1 app shell around the floating content panel, and the sidebar.",
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": {
+            "colorSpace": "srgb",
+            "components": [0.0902, 0.0902, 0.0902],
+            "hex": "#171717"
+          }
+        }
+      }
+    },
+    "bg": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9647, 0.9647, 0.9647],
+        "hex": "#f6f6f6"
+      },
+      "$description": "L0 base canvas (Pure Achromatic Ceramic in light, Pure Achromatic Carbon #121212 in dark).",
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": {
+            "colorSpace": "srgb",
+            "components": [0.0706, 0.0706, 0.0706],
+            "hex": "#121212"
+          }
+        }
+      }
+    },
+    "bg-subtle": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9373, 0.9373, 0.9373],
+        "hex": "#efefef"
+      },
+      "$description": "L1 matte stage, code well, table headings, and subtle secondary partitions.",
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": {
+            "colorSpace": "srgb",
+            "components": [0.0902, 0.0902, 0.0902],
+            "hex": "#171717"
+          }
+        }
+      }
+    },
+    "surface": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 1, 1],
+        "hex": "#ffffff"
+      },
+      "$description": "L2 strictly opaque content surfaces: hardware bezel cards, tables, forms, and content panels.",
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": {
+            "colorSpace": "srgb",
+            "components": [0.0941, 0.0941, 0.0941],
+            "hex": "#181818"
+          }
+        }
+      }
+    },
+    "surface-elevated": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9725, 0.9725, 0.9725],
+        "hex": "#f8f8f8"
+      },
+      "$description": "L3 inspector panels and raised matte surfaces.",
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": {
+            "colorSpace": "srgb",
+            "components": [0.1059, 0.1059, 0.1059],
+            "hex": "#1b1b1b"
+          }
+        }
+      }
+    },
+    "surface-overlay": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 1, 1],
+        "hex": "#ffffff"
+      },
+      "$description": "L4 solid floating surfaces and reduced-transparency fallbacks for menus, popovers, dialogs, and docks.",
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": {
+            "colorSpace": "srgb",
+            "components": [0.1255, 0.1255, 0.1255],
+            "hex": "#202020"
+          }
+        }
+      }
+    },
+    "input-bg": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 1, 1],
+        "hex": "#ffffff"
+      },
+      "$description": "Writable form input substrate: pure ceramic white in light mode, recessed #101010 carbon well in dark mode.",
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": {
+            "colorSpace": "srgb",
+            "components": [0.0627, 0.0627, 0.0627],
+            "hex": "#101010"
+          }
+        }
+      }
+    },
+    "control-bg": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9216, 0.9216, 0.9216],
+        "hex": "#ebebeb"
+      },
+      "$description": "Solid tactile pill resting background for secondary buttons and hardware controls.",
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": {
+            "colorSpace": "srgb",
+            "components": [0.1647, 0.1647, 0.1647],
+            "hex": "#2a2a2a"
+          }
+        }
+      }
+    },
+    "control-hover": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.8824, 0.8824, 0.8824],
+        "hex": "#e1e1e1"
+      },
+      "$description": "Hovered solid tactile pill background.",
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": {
+            "colorSpace": "srgb",
+            "components": [0.1961, 0.1961, 0.1961],
+            "hex": "#323232"
+          }
+        }
+      }
+    },
+    "control-active": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.8392, 0.8392, 0.8392],
+        "hex": "#d6d6d6"
+      },
+      "$description": "Pressed solid tactile pill background.",
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": {
+            "colorSpace": "srgb",
+            "components": [0.149, 0.149, 0.149],
+            "hex": "#262626"
+          }
+        }
+      }
+    },
+    "segment-track": {
+      "$value": "{surface.well}",
+      "$description": "Recessed segmented control channel (ceramic #f0f0f0 well in light, carbon #101010 well in dark)."
+    },
+    "segment-thumb": {
+      "$value": "{color.surface}",
+      "$description": "Neutral elevated active thumb for SegmentedControl in both modes (never glowing accent blue).",
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": "{color.control-bg}"
+        }
+      }
+    },
+    "switch-track": {
+      "$value": "{color.gray-alpha.5}",
+      "$description": "Unchecked switch track background."
+    },
+    "switch-thumb": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 1, 1],
+        "hex": "#ffffff"
+      },
+      "$description": "Pure white switch thumb knob."
+    },
+    "fill-subtle": {
+      "$value": "{palette.neutral.2}",
+      "$description": "Faint fill: hovered table rows and quiet hover pills.",
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": "{palette.neutral.3}"
+        }
+      }
+    },
+    "fill": {
+      "$value": "{palette.neutral.3}",
+      "$description": "Neutral fill: neutral badges, inline code, subtle active states.",
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": "{palette.neutral.4}"
+        }
+      }
+    },
+    "fill-hover": {
+      "$value": "{palette.neutral.4}",
+      "$description": "Hovered neutral fill: ghost buttons, menu items, navigation.",
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": "{palette.neutral.5}"
+        }
+      }
+    },
+    "fill-active": {
+      "$value": "{palette.neutral.5}",
+      "$description": "Pressed neutral fill.",
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": "{palette.neutral.6}"
+        }
+      }
+    },
+    "gray-alpha": {
+      "$description": "10-step pure achromatic translucent neutral alpha scale based on black in light mode and pure white in dark mode (zero color cast).",
+      "1": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0, 0, 0],
+          "alpha": 0.025,
+          "hex": "#000000"
+        },
+        "$extensions": {
+          "com.openlinkos": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [1, 1, 1],
+              "alpha": 0.025,
+              "hex": "#ffffff"
+            }
+          }
+        }
+      },
+      "2": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0, 0, 0],
+          "alpha": 0.04,
+          "hex": "#000000"
+        },
+        "$extensions": {
+          "com.openlinkos": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [1, 1, 1],
+              "alpha": 0.04,
+              "hex": "#ffffff"
+            }
+          }
+        }
+      },
+      "3": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0, 0, 0],
+          "alpha": 0.07,
+          "hex": "#000000"
+        },
+        "$extensions": {
+          "com.openlinkos": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [1, 1, 1],
+              "alpha": 0.08,
+              "hex": "#ffffff"
+            }
+          }
+        }
+      },
+      "4": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0, 0, 0],
+          "alpha": 0.1,
+          "hex": "#000000"
+        },
+        "$extensions": {
+          "com.openlinkos": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [1, 1, 1],
+              "alpha": 0.12,
+              "hex": "#ffffff"
+            }
+          }
+        }
+      },
+      "5": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0, 0, 0],
+          "alpha": 0.14,
+          "hex": "#000000"
+        },
+        "$extensions": {
+          "com.openlinkos": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [1, 1, 1],
+              "alpha": 0.16,
+              "hex": "#ffffff"
+            }
+          }
+        }
+      },
+      "6": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0, 0, 0],
+          "alpha": 0.22,
+          "hex": "#000000"
+        },
+        "$extensions": {
+          "com.openlinkos": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [1, 1, 1],
+              "alpha": 0.22,
+              "hex": "#ffffff"
+            }
+          }
+        }
+      },
+      "7": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0, 0, 0],
+          "alpha": 0.36,
+          "hex": "#000000"
+        },
+        "$extensions": {
+          "com.openlinkos": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [1, 1, 1],
+              "alpha": 0.34,
+              "hex": "#ffffff"
+            }
+          }
+        }
+      },
+      "8": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0, 0, 0],
+          "alpha": 0.52,
+          "hex": "#000000"
+        },
+        "$extensions": {
+          "com.openlinkos": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [1, 1, 1],
+              "alpha": 0.48,
+              "hex": "#ffffff"
+            }
+          }
+        }
+      },
+      "9": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0, 0, 0],
+          "alpha": 0.68,
+          "hex": "#000000"
+        },
+        "$extensions": {
+          "com.openlinkos": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [1, 1, 1],
+              "alpha": 0.68,
+              "hex": "#ffffff"
+            }
+          }
+        }
+      },
+      "10": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0, 0, 0],
+          "alpha": 0.92,
+          "hex": "#000000"
+        },
+        "$extensions": {
+          "com.openlinkos": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [1, 1, 1],
+              "alpha": 0.94,
+              "hex": "#ffffff"
+            }
+          }
+        }
+      }
+    },
+    "fg": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0784, 0.0784, 0.0784],
+        "hex": "#141414"
+      },
+      "$description": "Primary text.",
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": {
+            "colorSpace": "srgb",
+            "components": [0.9961, 0.9961, 0.9961],
+            "hex": "#fefefe"
+          }
+        }
+      }
+    },
+    "fg-muted": {
+      "$value": "{palette.neutral.11}",
+      "$description": "Secondary text: descriptions, labels, table headings."
+    },
+    "fg-subtle": {
+      "$value": "{palette.neutral.text-subtle}",
+      "$description": "Tertiary text: meta, placeholders (still 4.5:1)."
+    },
+    "fg-disabled": {
+      "$value": "{palette.neutral.8}",
+      "$description": "Disabled text; exempt from contrast requirements."
+    },
+    "icon-subtle": {
+      "$value": "{palette.neutral.border-input}",
+      "$description": "Icons that stay out of the way until wanted, such as a quiet link (3:1, WCAG 1.4.11). Never text."
+    },
+    "border-subtle": {
+      "$value": "{color.gray-alpha.3}",
+      "$description": "Whisper translucent 1px structural hairline for cards, tabs, and inner dividers."
+    },
+    "border": {
+      "$value": "{palette.neutral.6}",
+      "$description": "Separators and container edges."
+    },
+    "border-strong": {
+      "$value": "{palette.neutral.7}",
+      "$description": "Edges that need more weight: secondary buttons, badges."
+    },
+    "border-hover": {
+      "$value": "{color.gray-alpha.6}",
+      "$description": "Crisp translucent hovered border for interactive controls and cards."
+    },
+    "border-input": {
+      "$value": "{palette.neutral.border-input}",
+      "$description": "Edges of form controls (3:1, WCAG 1.4.11)."
+    },
+    "border-input-hover": {
+      "$value": "{palette.neutral.border-input-hover}",
+      "$description": "Hovered form control edges."
+    },
+    "focus-ring": {
+      "$value": "{palette.accent.9}",
+      "$description": "The focus indicator (3:1 against every surface).",
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": "{palette.accent.11}"
+        }
+      }
+    },
+    "selection": {
+      "$value": "{palette.accent.5}",
+      "$description": "Selected text."
+    },
+    "overlay": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0, 0.0, 0.0],
+        "alpha": 0.36,
+        "hex": "#000000"
+      },
+      "$description": "The backdrop behind modal dialogs.",
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": {
+            "colorSpace": "srgb",
+            "components": [0.0, 0.0, 0.0],
+            "alpha": 0.64,
+            "hex": "#000000"
+          }
+        }
+      }
+    },
+    "shadow": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0, 0.0, 0.0],
+        "alpha": 0.08,
+        "hex": "#000000"
+      },
+      "$description": "Achromatic shadow colour.",
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": {
+            "colorSpace": "srgb",
+            "components": [0.0, 0.0, 0.0],
+            "alpha": 0.56,
+            "hex": "#000000"
+          }
+        }
+      }
+    },
+    "shadow-weak": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0, 0.0, 0.0],
+        "alpha": 0.04,
+        "hex": "#000000"
+      },
+      "$description": "The lighter layer of an achromatic shadow.",
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": {
+            "colorSpace": "srgb",
+            "components": [0.0, 0.0, 0.0],
+            "alpha": 0.36,
+            "hex": "#000000"
+          }
+        }
+      }
+    },
+    "mark": {
+      "$value": "{palette.brand.mark}",
+      "$description": "The brand mark's accent, for logos drawn in the page."
+    },
+    "mark-inverse": {
+      "$value": "{palette.brand.mark-inverse}",
+      "$description": "The mark's accent on the brand panel, which is dark in both modes."
+    },
+    "brand-panel": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0706, 0.0706, 0.0706],
+        "hex": "#121212"
+      },
+      "$description": "The brand panel of the sign-in page: pure carbon #121212 in both modes."
+    },
+    "on-brand-panel": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9294, 0.9294, 0.9294],
+        "hex": "#ededed"
+      },
+      "$description": "Text on the brand panel."
+    },
+    "on-brand-panel-muted": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.6392, 0.6392, 0.6392],
+        "hex": "#a3a3a3"
+      },
+      "$description": "Secondary text on the brand panel."
+    },
+    "highlight": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1.0, 1.0, 1.0],
+        "alpha": 0.16,
+        "hex": "#ffffff"
+      },
+      "$description": "The light top edge of solid buttons."
+    },
+    "jewel": {
+      "$description": "Static optical anchors for the 6 curated jewels so multi-jewel galleries and ThinkingOrb never hardcode raw literals.",
+      "cobalt": {
+        "solid": {
+          "$value": { "colorSpace": "srgb", "components": [0, 0.4196, 0.9882], "hex": "#006bfc" }
+        },
+        "bright": {
+          "$value": { "colorSpace": "srgb", "components": [0.4902, 0.7059, 1], "hex": "#7db4ff" }
+        },
+        "deep": {
+          "$value": { "colorSpace": "srgb", "components": [0, 0.3451, 0.7804], "hex": "#0058c7" }
+        }
+      },
+      "iris": {
+        "solid": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.2745, 0.3373, 0.8706],
+            "hex": "#4656de"
+          }
+        },
+        "bright": {
+          "$value": { "colorSpace": "srgb", "components": [0.6471, 0.6745, 1], "hex": "#a5acff" }
+        },
+        "deep": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.2157, 0.2431, 0.7804],
+            "hex": "#373ec7"
+          }
+        }
+      },
+      "amethyst": {
+        "solid": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.4431, 0.2627, 0.8314],
+            "hex": "#7143d4"
+          }
+        },
+        "bright": {
+          "$value": { "colorSpace": "srgb", "components": [0.7686, 0.6471, 1], "hex": "#c4a5ff" }
+        },
+        "deep": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.3647, 0.1804, 0.7686],
+            "hex": "#5d2ec4"
+          }
+        }
+      },
+      "cerulean": {
+        "solid": {
+          "$value": { "colorSpace": "srgb", "components": [0, 0.4784, 0.6235], "hex": "#007a9f" }
+        },
+        "bright": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.3608, 0.8471, 0.9608],
+            "hex": "#5cd8f5"
+          }
+        },
+        "deep": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0, 0.3843, 0.502],
+            "hex": "#006280"
+          }
+        }
+      },
+      "solar": {
+        "solid": {
+          "$value": { "colorSpace": "srgb", "components": [0.7216, 0.2667, 0], "hex": "#b84400" }
+        },
+        "bright": {
+          "$value": { "colorSpace": "srgb", "components": [1, 0.6275, 0.3608], "hex": "#ffa05c" }
+        },
+        "deep": {
+          "$value": { "colorSpace": "srgb", "components": [0.6196, 0.2157, 0], "hex": "#9e3700" }
+        }
+      },
+      "crimson": {
+        "solid": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.7647, 0.0941, 0.3176],
+            "hex": "#c31851"
+          }
+        },
+        "bright": {
+          "$value": { "colorSpace": "srgb", "components": [1, 0.5216, 0.6902], "hex": "#ff85b0" }
+        },
+        "deep": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.6392, 0.0627, 0.2588],
+            "hex": "#a31042"
+          }
+        }
+      }
+    },
+    "aurora-a": {
+      "$value": "{palette.accent.aurora-a}",
+      "$description": "Primary jewel atmospheric light field stop."
+    },
+    "aurora-b": {
+      "$value": "{palette.accent.aurora-b}",
+      "$description": "Secondary jewel atmospheric light field stop."
+    },
+    "aurora-c": {
+      "$value": "{palette.accent.aurora-c}",
+      "$description": "Tertiary jewel atmospheric light field stop."
+    },
+    "accent": {
+      "$description": "The brand accent: links, primary actions, current state.",
+      "bg": {
+        "$value": "{palette.accent.3}",
+        "$description": "Tinted background: badges, alerts, selected rows."
+      },
+      "bg-hover": {
+        "$value": "{palette.accent.4}",
+        "$description": "Hovered tinted background."
+      },
+      "bg-active": {
+        "$value": "{palette.accent.5}",
+        "$description": "Pressed or selected tinted background."
+      },
+      "border": {
+        "$value": "{palette.accent.7}",
+        "$description": "Border of tinted elements."
+      },
+      "border-hover": {
+        "$value": "{palette.accent.8}",
+        "$description": "Hovered border."
+      },
+      "solid": {
+        "$value": "{palette.accent.9}",
+        "$description": "Solid fill: primary buttons, emphasis."
+      },
+      "solid-hover": {
+        "$value": "{palette.accent.solid-hover}",
+        "$description": "Hovered solid fill."
+      },
+      "bright": {
+        "$value": "{palette.accent.bright}",
+        "$description": "Luminous jewel specular highlight for dark glass rims, aurora glows, and optical telemetry."
+      },
+      "deep": {
+        "$value": "{palette.accent.deep}",
+        "$description": "Deep jewel ink for crisp optical contrast on Alpine Porcelain Mist light glass."
+      },
+      "text": {
+        "$value": "{palette.accent.11}",
+        "$description": "Text and icons on the page or a tint (4.5:1)."
+      },
+      "text-strong": {
+        "$value": "{palette.accent.12}",
+        "$description": "High-contrast text (7:1)."
+      },
+      "on-solid": {
+        "$value": "{palette.accent.on-solid}",
+        "$description": "Text on the solid fill (4.5:1)."
+      }
+    },
+    "success": {
+      "$description": "Success.",
+      "bg": {
+        "$value": "{palette.success.3}",
+        "$description": "Tinted background: badges, alerts, selected rows."
+      },
+      "bg-hover": {
+        "$value": "{palette.success.4}",
+        "$description": "Hovered tinted background."
+      },
+      "bg-active": {
+        "$value": "{palette.success.5}",
+        "$description": "Pressed or selected tinted background."
+      },
+      "border": {
+        "$value": "{palette.success.7}",
+        "$description": "Border of tinted elements."
+      },
+      "border-hover": {
+        "$value": "{palette.success.8}",
+        "$description": "Hovered border."
+      },
+      "solid": {
+        "$value": "{palette.success.9}",
+        "$description": "Solid fill: primary buttons, emphasis."
+      },
+      "solid-hover": {
+        "$value": "{palette.success.solid-hover}",
+        "$description": "Hovered solid fill."
+      },
+      "text": {
+        "$value": "{palette.success.11}",
+        "$description": "Text and icons on the page or a tint (4.5:1)."
+      },
+      "text-strong": {
+        "$value": "{palette.success.12}",
+        "$description": "High-contrast text (7:1)."
+      },
+      "on-solid": {
+        "$value": "{palette.success.on-solid}",
+        "$description": "Text on the solid fill (4.5:1)."
+      }
+    },
+    "warning": {
+      "$description": "Warning.",
+      "bg": {
+        "$value": "{palette.warning.3}",
+        "$description": "Tinted background: badges, alerts, selected rows."
+      },
+      "bg-hover": {
+        "$value": "{palette.warning.4}",
+        "$description": "Hovered tinted background."
+      },
+      "bg-active": {
+        "$value": "{palette.warning.5}",
+        "$description": "Pressed or selected tinted background."
+      },
+      "border": {
+        "$value": "{palette.warning.7}",
+        "$description": "Border of tinted elements."
+      },
+      "border-hover": {
+        "$value": "{palette.warning.8}",
+        "$description": "Hovered border."
+      },
+      "solid": {
+        "$value": "{palette.warning.9}",
+        "$description": "Solid fill: primary buttons, emphasis."
+      },
+      "solid-hover": {
+        "$value": "{palette.warning.solid-hover}",
+        "$description": "Hovered solid fill."
+      },
+      "text": {
+        "$value": "{palette.warning.11}",
+        "$description": "Text and icons on the page or a tint (4.5:1)."
+      },
+      "text-strong": {
+        "$value": "{palette.warning.12}",
+        "$description": "High-contrast text (7:1)."
+      },
+      "on-solid": {
+        "$value": "{palette.warning.on-solid}",
+        "$description": "Text on the solid fill (4.5:1)."
+      }
+    },
+    "danger": {
+      "$description": "Danger: errors and destructive actions.",
+      "bg": {
+        "$value": "{palette.danger.3}",
+        "$description": "Tinted background: badges, alerts, selected rows."
+      },
+      "bg-hover": {
+        "$value": "{palette.danger.4}",
+        "$description": "Hovered tinted background."
+      },
+      "bg-active": {
+        "$value": "{palette.danger.5}",
+        "$description": "Pressed or selected tinted background."
+      },
+      "border": {
+        "$value": "{palette.danger.7}",
+        "$description": "Border of tinted elements."
+      },
+      "border-hover": {
+        "$value": "{palette.danger.8}",
+        "$description": "Hovered border."
+      },
+      "solid": {
+        "$value": "{palette.danger.9}",
+        "$description": "Solid fill: primary buttons, emphasis."
+      },
+      "solid-hover": {
+        "$value": "{palette.danger.solid-hover}",
+        "$description": "Hovered solid fill."
+      },
+      "text": {
+        "$value": "{palette.danger.11}",
+        "$description": "Text and icons on the page or a tint (4.5:1)."
+      },
+      "text-strong": {
+        "$value": "{palette.danger.12}",
+        "$description": "High-contrast text (7:1)."
+      },
+      "on-solid": {
+        "$value": "{palette.danger.on-solid}",
+        "$description": "Text on the solid fill (4.5:1)."
+      }
+    },
+    "info": {
+      "$description": "Information.",
+      "bg": {
+        "$value": "{palette.info.3}",
+        "$description": "Tinted background: badges, alerts, selected rows."
+      },
+      "bg-hover": {
+        "$value": "{palette.info.4}",
+        "$description": "Hovered tinted background."
+      },
+      "bg-active": {
+        "$value": "{palette.info.5}",
+        "$description": "Pressed or selected tinted background."
+      },
+      "border": {
+        "$value": "{palette.info.7}",
+        "$description": "Border of tinted elements."
+      },
+      "border-hover": {
+        "$value": "{palette.info.8}",
+        "$description": "Hovered border."
+      },
+      "solid": {
+        "$value": "{palette.info.9}",
+        "$description": "Solid fill: primary buttons, emphasis."
+      },
+      "solid-hover": {
+        "$value": "{palette.info.solid-hover}",
+        "$description": "Hovered solid fill."
+      },
+      "text": {
+        "$value": "{palette.info.11}",
+        "$description": "Text and icons on the page or a tint (4.5:1)."
+      },
+      "text-strong": {
+        "$value": "{palette.info.12}",
+        "$description": "High-contrast text (7:1)."
+      },
+      "on-solid": {
+        "$value": "{palette.info.on-solid}",
+        "$description": "Text on the solid fill (4.5:1)."
+      }
+    },
+    "series": {
+      "$description": "Chart series: the categorical palette, in a fixed order. Slot 1 is the brand accent. Every slot reaches 3:1 on the surfaces a chart sits on; neighbouring slots, and the first four with each other, stay apart for colour-blind readers. A slot that would be the accent's twin gives way, in that brand only, to the next reserve colour.",
+      "$extensions": {
+        "com.openlinkos": {
+          "reserve": [
+            {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [0.1451, 0.3882, 0.9216],
+                "hex": "#2563eb"
+              },
+              "$description": "Blue: the default accent, free when a brand's accent is not blue.",
+              "$extensions": {
+                "com.openlinkos": {
+                  "dark": {
+                    "colorSpace": "srgb",
+                    "components": [0.2275, 0.4549, 0.9451],
+                    "hex": "#3a74f1"
+                  }
+                }
+              }
+            },
+            {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [0, 0.5569, 0.5098],
+                "hex": "#008e82"
+              },
+              "$description": "Teal.",
+              "$extensions": {
+                "com.openlinkos": {
+                  "dark": {
+                    "colorSpace": "srgb",
+                    "components": [0.1922, 0.7647, 0.7098],
+                    "hex": "#31c3b5"
+                  }
+                }
+              }
+            },
+            {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [0.3098, 0.2745, 0.898],
+                "hex": "#4f46e5"
+              },
+              "$description": "Indigo: CVD-safe fallback when blue and teal twin the active accent.",
+              "$extensions": {
+                "com.openlinkos": {
+                  "dark": {
+                    "colorSpace": "srgb",
+                    "components": [0.4863, 0.4588, 1],
+                    "hex": "#7c75ff"
+                  }
+                }
+              }
+            },
+            {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [0.651, 0.1059, 0.3569],
+                "hex": "#a61b5b"
+              },
+              "$description": "Rose: CVD-safe fallback for protanopia-safe series separation.",
+              "$extensions": {
+                "com.openlinkos": {
+                  "dark": {
+                    "colorSpace": "srgb",
+                    "components": [1, 0.5608, 0.7216],
+                    "hex": "#ff8fb8"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "1": {
+        "$value": "{palette.accent.9}",
+        "$description": "The brand accent.",
+        "$extensions": {
+          "com.openlinkos": {
+            "dark": "{palette.accent.10}"
+          }
+        }
+      },
+      "2": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8863, 0.3686, 0],
+          "hex": "#e25e00"
+        },
+        "$description": "Orange.",
+        "$extensions": {
+          "com.openlinkos": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [0.9608, 0.451, 0.1373],
+              "hex": "#f57323"
+            }
+          }
+        }
+      },
+      "3": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0, 0.5647, 0.6745],
+          "hex": "#0090ac"
+        },
+        "$description": "Cyan.",
+        "$extensions": {
+          "com.openlinkos": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [0.1294, 0.702, 0.9294],
+              "hex": "#21b3ed"
+            }
+          }
+        }
+      },
+      "4": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8784, 0.2902, 0.6],
+          "hex": "#e04a99"
+        },
+        "$description": "Pink.",
+        "$extensions": {
+          "com.openlinkos": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [0.9216, 0.3608, 0.6431],
+              "hex": "#eb5ca4"
+            }
+          }
+        }
+      },
+      "5": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2863, 0.6, 0],
+          "hex": "#499900"
+        },
+        "$description": "Green.",
+        "$extensions": {
+          "com.openlinkos": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [0.3569, 0.7216, 0.1961],
+              "hex": "#5bb832"
+            }
+          }
+        }
+      },
+      "6": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7255, 0.3922, 0.8275],
+          "hex": "#b964d3"
+        },
+        "$description": "Purple.",
+        "$extensions": {
+          "com.openlinkos": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [0.7882, 0.4706, 0.8863],
+              "hex": "#c978e2"
+            }
+          }
+        }
+      },
+      "7": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.5882, 0.5294, 0],
+          "hex": "#968700"
+        },
+        "$description": "Gold.",
+        "$extensions": {
+          "com.openlinkos": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [0.8627, 0.6588, 0.1098],
+              "hex": "#dca81c"
+            }
+          }
+        }
+      },
+      "8": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7294, 0.1333, 0.1255],
+          "hex": "#ba2220"
+        },
+        "$description": "Red.",
+        "$extensions": {
+          "com.openlinkos": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [0.9137, 0.2745, 0.2745],
+              "hex": "#e94646"
+            }
+          }
+        }
+      }
+    }
+  },
+  "surface": {
+    "$type": "color",
+    "$description": "v5 Pure-Carbon & Pure-Ceramic semantic hardware surface ramp (OKLCH chroma = 0 across all neutral steps).",
+    "canvas": {
+      "$value": "{color.bg}",
+      "$description": "L0 page canvas (#f6f6f6 light / #121212 pure carbon dark)."
+    },
+    "stage": {
+      "$value": "{color.bg-subtle}",
+      "$description": "L1 matte stage and code well (#efefef light / #171717 dark)."
+    },
+    "card": {
+      "$value": "{color.surface}",
+      "$description": "L2 hardware outer bezel card (#ffffff light / #181818 dark)."
+    },
+    "card-hover": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9804, 0.9804, 0.9804],
+        "hex": "#fafafa"
+      },
+      "$description": "L2 hovered hardware bezel card (#fafafa light / #1c1c1c dark).",
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": {
+            "colorSpace": "srgb",
+            "components": [0.1098, 0.1098, 0.1098],
+            "hex": "#1c1c1c"
+          }
+        }
+      }
+    },
+    "inspector": {
+      "$value": "{color.surface-elevated}",
+      "$description": "L3 studio inspector rail and control panel (#f8f8f8 light / #1b1b1b dark)."
+    },
+    "floating": {
+      "$value": "{color.surface-overlay}",
+      "$description": "L4 floating popover, menu, dialog, and dock (#ffffff light / #202020 dark)."
+    },
+    "pill": {
+      "$value": "{color.control-bg}",
+      "$description": "Solid tactile hardware pill surface (#ebebeb light / #2a2a2a dark)."
+    },
+    "pill-hover": {
+      "$value": "{color.control-hover}",
+      "$description": "Hovered solid tactile hardware pill surface (#e1e1e1 light / #323232 dark)."
+    },
+    "pill-pressed": {
+      "$value": "{color.control-active}",
+      "$description": "Active/pressed solid tactile hardware pill surface (#d6d6d6 light / #262626 dark)."
+    },
+    "well": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9412, 0.9412, 0.9412],
+        "hex": "#f0f0f0"
+      },
+      "$description": "Recessed optical well and input trough (#f0f0f0 ceramic light / #101010 carbon dark).",
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": {
+            "colorSpace": "srgb",
+            "components": [0.0627, 0.0627, 0.0627],
+            "hex": "#101010"
+          }
+        }
+      }
+    },
+    "pill-subtle": {
+      "$value": "{color.gray-alpha.2}",
+      "$description": "Resting translucent pill micro-step (rgba(0,0,0,0.04) light / rgba(255,255,255,0.04) dark)."
+    },
+    "pill-subtle-hover": {
+      "$value": "{color.gray-alpha.3}",
+      "$description": "Hovered translucent pill micro-step (rgba(0,0,0,0.07) light / rgba(255,255,255,0.08) dark)."
+    },
+    "pill-active": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 1, 1],
+        "hex": "#ffffff"
+      },
+      "$description": "Active selected translucent pill micro-step (#ffffff ceramic light / rgba(255,255,255,0.12) dark).",
+      "$extensions": {
+        "com.openlinkos": {
+          "dark": {
+            "colorSpace": "srgb",
+            "components": [1, 1, 1],
+            "alpha": 0.12,
+            "hex": "#ffffff"
+          }
+        }
+      }
+    }
+  },
+  "accent": {
+    "$type": "color",
+    "$description": "v5 surgical translucent accent pill tints, mapped cleanly across all 6 curated jewels.",
+    "tint-bg": {
+      "$value": "{palette.accent.tint-bg}",
+      "$description": "Surgical translucent accent pill background (10% light / 16-18% dark)."
+    },
+    "tint-fg": {
+      "$value": "{palette.accent.tint-fg}",
+      "$description": "High-contrast foreground ink on surgical translucent accent pills (>= 4.5:1 WCAG AA)."
+    }
+  }
+}

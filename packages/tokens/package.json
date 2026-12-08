@@ -1,0 +1,58 @@
+{
+  "name": "@openlinkos/tact-tokens",
+  "version": "0.1.0",
+  "description": "W3C DTCG 2025.10 design tokens, pure-carbon & pure-ceramic neutral scales, OKLCH jewels, Tailwind CSS v4 preset, and Geist fonts for Tact by OpenLinkOS.",
+  "license": "MIT",
+  "author": "OpenLinkOS",
+  "homepage": "https://tact.openlinkos.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/openlinkos/tact.git",
+    "directory": "packages/tokens"
+  },
+  "bugs": {
+    "url": "https://github.com/openlinkos/tact/issues"
+  },
+  "keywords": [
+    "tact",
+    "design-tokens",
+    "dtcg",
+    "oklch",
+    "tailwind",
+    "openlinkos"
+  ],
+  "type": "module",
+  "files": [
+    "dist",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./fonts.css": "./dist/fonts.css",
+    "./fonts/*": "./dist/fonts/*",
+    "./tailwind.css": "./dist/tailwind.css",
+    "./tokens.json": "./dist/tokens.json",
+    "./tokens.light.json": "./dist/tokens.light.json",
+    "./tokens.dark.json": "./dist/tokens.dark.json",
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "node scripts/build.ts"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

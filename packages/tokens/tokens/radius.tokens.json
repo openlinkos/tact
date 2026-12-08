@@ -1,0 +1,93 @@
+{
+  "$description": "Corner radii. Roles differ on purpose: tight controls, softer containers, pill badges.",
+  "radius": {
+    "$type": "dimension",
+    "none": {
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      }
+    },
+    "xs": {
+      "$value": {
+        "value": 0.25,
+        "unit": "rem"
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 0.375,
+        "unit": "rem"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 0.5,
+        "unit": "rem"
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 0.75,
+        "unit": "rem"
+      }
+    },
+    "xl": {
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      }
+    },
+    "2xl": {
+      "$value": {
+        "value": 1.25,
+        "unit": "rem"
+      }
+    },
+    "3xl": {
+      "$value": {
+        "value": 1.5,
+        "unit": "rem"
+      },
+      "$description": "24px outer hardware bezel radius."
+    },
+    "full": {
+      "$value": {
+        "value": 9999,
+        "unit": "px"
+      },
+      "$description": "Pills and circles."
+    },
+    "bezel-outer": {
+      "$value": "{radius.3xl}",
+      "$description": "24px concentric hardware card outer bezel."
+    },
+    "bezel-inner": {
+      "$value": {
+        "value": 0.875,
+        "unit": "rem"
+      },
+      "$description": "14px concentric recessed optical well inner bezel."
+    },
+    "control": {
+      "$value": "{radius.md}",
+      "$description": "Buttons, inputs, menu items."
+    },
+    "container": {
+      "$value": "{radius.lg}",
+      "$description": "Panels, tables, cards, alerts, menus and popovers."
+    },
+    "overlay": {
+      "$value": "{radius.xl}",
+      "$description": "Dialogs."
+    },
+    "frame": {
+      "$value": "{radius.2xl}",
+      "$description": "Hero stages, bento outer frames, and the app's floating content panel."
+    },
+    "badge": {
+      "$value": "{radius.full}",
+      "$description": "Status badges."
+    }
+  }
+}

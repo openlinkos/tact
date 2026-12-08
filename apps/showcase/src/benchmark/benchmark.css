@@ -1,0 +1,1074 @@
+/* ============================================================================
+ * OpenLinkOS Optical Visual Benchmark — Liquid Glass × Spatial Illumination
+ * True Fresnel gradient rims, pointer-reactive bevel light, volumetric aurora,
+ * concentric squircle geometry, chromatic bounce shadows, and Alpine Mist Light.
+ * ============================================================================ */
+
+.bm-root {
+  --bm-accent: #1f74ff;
+  --bm-accent-bright: #5ba4ff;
+  --bm-accent-deep: #0047c7;
+  --bm-aurora-a: #1a6dff;
+  --bm-aurora-b: #06b6d4;
+  --bm-aurora-c: #7c3aed;
+  --bm-light-angle: 135deg;
+  --bm-light-intensity: 1;
+  --bm-blur-scale: 1;
+
+  --bm-bg: #04060c;
+  --bm-fg: #f4f6fb;
+  --bm-fg-muted: rgba(226, 232, 245, 0.68);
+  --bm-fg-subtle: rgba(203, 213, 235, 0.46);
+  --bm-accent-ink: var(--bm-accent-bright);
+  --bm-success-ink: #34d399;
+  --bm-success-bg: rgba(16, 185, 129, 0.16);
+  --bm-success-border: rgba(52, 211, 153, 0.28);
+  --bm-danger-ink: #fb7185;
+  --bm-danger-bg: rgba(244, 63, 94, 0.2);
+  --bm-chip-bg: rgba(255, 255, 255, 0.09);
+  --bm-chip-border: rgba(255, 255, 255, 0.14);
+  --bm-watermark: rgba(255, 255, 255, 0.24);
+
+  --bm-glass-bg: rgba(16, 21, 33, 0.52);
+  --bm-glass-clear-bg: rgba(20, 26, 42, 0.32);
+  --bm-glass-thick-bg: rgba(13, 17, 28, 0.72);
+  --bm-glass-well-bg: rgba(6, 9, 16, 0.58);
+  --bm-glass-island-bg: rgba(14, 18, 30, 0.62);
+  --bm-slider-track-bg: rgba(4, 7, 15, 0.44);
+  --bm-grid-line: rgba(255, 255, 255, 0.075);
+
+  --bm-rim-hi: rgba(255, 255, 255, 0.54);
+  --bm-rim-mid: rgba(255, 255, 255, 0.08);
+  --bm-rim-lo: rgba(255, 255, 255, 0.22);
+  --bm-pointer-rim: rgba(255, 255, 255, 0.92);
+  --bm-pointer-caustic: rgba(255, 255, 255, 0.085);
+  --bm-dome-sheen: rgba(255, 255, 255, 0.11);
+
+  --bm-shadow-ambient: rgba(0, 0, 0, 0.64);
+  --bm-shadow-contact: rgba(0, 0, 0, 0.48);
+
+  --bm-spring: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--bm-bg);
+  color: var(--bm-fg);
+  overflow-x: clip;
+  isolation: isolate;
+}
+
+/* Precision keyboard-only focus ring (never draw jarring box outlines on mouse click) */
+.bm-root :focus:not(:focus-visible) {
+  outline: none;
+}
+
+.bm-root :focus-visible {
+  outline: 1.5px solid color-mix(in srgb, var(--bm-accent-bright) 78%, white 22%);
+  outline-offset: 2px;
+}
+
+/* Composite Input Focus Delegation: inner bare <input> delegates focus glow to outer glass well */
+.bm-root [data-bm-focus-delegated],
+.bm-root [data-bm-focus-delegated]:focus,
+.bm-root [data-bm-focus-delegated]:focus-visible {
+  outline: none;
+}
+
+/* Hide raw browser blue search-cancel X inside optical spotlight search fields */
+.bm-root input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Spotlight Glass Search Well — seamless rounded contour focus illumination */
+.bm-search-well {
+  position: relative;
+  transition:
+    border-color 240ms ease,
+    box-shadow 280ms var(--bm-spring),
+    background-color 240ms ease;
+}
+
+.bm-search-well:focus-within {
+  border-color: color-mix(in srgb, var(--bm-accent-bright) 62%, transparent);
+  background-color: color-mix(in srgb, var(--bm-accent) 7%, var(--bm-glass-well-bg));
+  box-shadow:
+    inset 0 1.5px 4px rgba(0, 0, 0, 0.28),
+    inset 0 0 0 0.5px color-mix(in srgb, var(--bm-accent-bright) 42%, transparent),
+    0 0 0 3px color-mix(in srgb, var(--bm-accent) 16%, transparent),
+    0 8px 24px -10px color-mix(in srgb, var(--bm-accent) 44%, transparent);
+}
+
+.bm-root[data-bm-theme="light"] .bm-search-well:focus-within {
+  background-color: color-mix(in srgb, var(--bm-accent) 5%, rgba(255, 255, 255, 0.82));
+  box-shadow:
+    inset 0 1px 3px rgba(15, 23, 42, 0.08),
+    inset 0 0 0 0.5px color-mix(in srgb, var(--bm-accent) 42%, transparent),
+    0 0 0 3px color-mix(in srgb, var(--bm-accent) 15%, transparent),
+    0 8px 20px -10px color-mix(in srgb, var(--bm-accent) 32%, transparent);
+}
+
+.bm-search-well:focus-within .bm-search-icon {
+  color: var(--bm-accent-ink);
+  transform: scale(1.06);
+}
+
+/* Alpine Porcelain Light Mode — Reflective Ceramic & Frosted Crystal (Axiom 10) */
+.bm-root[data-bm-theme="light"] {
+  --bm-bg: #f4f6fa;
+  --bm-fg: #0c1222;
+  --bm-fg-muted: rgba(18, 28, 52, 0.72);
+  --bm-fg-subtle: rgba(24, 38, 68, 0.54);
+  --bm-accent-ink: var(--bm-accent-deep);
+  --bm-success-ink: #047857;
+  --bm-success-bg: rgba(4, 120, 87, 0.1);
+  --bm-success-border: rgba(4, 120, 87, 0.24);
+  --bm-danger-ink: #be123c;
+  --bm-danger-bg: rgba(190, 18, 60, 0.1);
+  --bm-chip-bg: rgba(15, 23, 42, 0.055);
+  --bm-chip-border: rgba(15, 23, 42, 0.11);
+  --bm-watermark: color-mix(in srgb, var(--bm-accent-deep) 20%, transparent);
+
+  --bm-glass-bg: rgba(255, 255, 255, 0.8);
+  --bm-glass-clear-bg: rgba(255, 255, 255, 0.62);
+  --bm-glass-thick-bg: rgba(255, 255, 255, 0.92);
+  --bm-glass-well-bg: rgba(15, 23, 42, 0.048);
+  --bm-glass-island-bg: rgba(255, 255, 255, 0.86);
+  --bm-slider-track-bg: rgba(15, 23, 42, 0.1);
+  --bm-grid-line: rgba(15, 23, 42, 0.08);
+
+  --bm-rim-hi: rgba(255, 255, 255, 0.94);
+  --bm-rim-mid: rgba(255, 255, 255, 0.28);
+  --bm-rim-lo: rgba(15, 23, 42, 0.08);
+  --bm-pointer-rim: rgba(255, 255, 255, 1);
+  --bm-pointer-caustic: rgba(255, 255, 255, 0.55);
+  --bm-dome-sheen: rgba(255, 255, 255, 0.68);
+
+  --bm-shadow-ambient: rgba(15, 23, 42, 0.08);
+  --bm-shadow-contact: rgba(15, 23, 42, 0.045);
+}
+
+/* 6 Curated Jewel Optical Accent Palettes */
+.bm-root[data-bm-accent="cobalt"] {
+  --bm-accent: #1f74ff;
+  --bm-accent-bright: #68b0ff;
+  --bm-accent-deep: #0047c7;
+  --bm-aurora-a: #1a6dff;
+  --bm-aurora-b: #06b6d4;
+  --bm-aurora-c: #6366f1;
+}
+
+.bm-root[data-bm-accent="iris"] {
+  --bm-accent: #5b63f6;
+  --bm-accent-bright: #9aa0ff;
+  --bm-accent-deep: #373ec7;
+  --bm-aurora-a: #585cf5;
+  --bm-aurora-b: #38bdf8;
+  --bm-aurora-c: #a855f7;
+}
+
+.bm-root[data-bm-accent="amethyst"] {
+  --bm-accent: #8b5cf6;
+  --bm-accent-bright: #c4a5ff;
+  --bm-accent-deep: #6232d6;
+  --bm-aurora-a: #8b5cf6;
+  --bm-aurora-b: #ec4899;
+  --bm-aurora-c: #3b82f6;
+}
+
+.bm-root[data-bm-accent="cerulean"] {
+  --bm-accent: #0891b2;
+  --bm-accent-bright: #4fd6f2;
+  --bm-accent-deep: #046885;
+  --bm-aurora-a: #06b6d4;
+  --bm-aurora-b: #2563eb;
+  --bm-aurora-c: #2dd4bf;
+}
+
+.bm-root[data-bm-accent="solar"] {
+  --bm-accent: #e05a14;
+  --bm-accent-bright: #ff9a52;
+  --bm-accent-deep: #b03d00;
+  --bm-aurora-a: #f97316;
+  --bm-aurora-b: #f59e0b;
+  --bm-aurora-c: #e11d48;
+}
+
+.bm-root[data-bm-accent="crimson"] {
+  --bm-accent: #e11d64;
+  --bm-accent-bright: #ff75a4;
+  --bm-accent-deep: #a80d47;
+  --bm-aurora-a: #f43f5e;
+  --bm-aurora-b: #a855f7;
+  --bm-aurora-c: #fb923c;
+}
+
+/* ============================================================================
+ * 1. LIVING VOLUMETRIC LIGHT FIELD (The World Behind the Glass)
+ * ============================================================================ */
+.bm-atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      1200px 800px at 18% -10%,
+      color-mix(in srgb, var(--bm-aurora-a) 22%, transparent),
+      transparent 64%
+    ),
+    radial-gradient(
+      1000px 760px at 88% 12%,
+      color-mix(in srgb, var(--bm-aurora-b) 18%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      1100px 780px at 54% 96%,
+      color-mix(in srgb, var(--bm-aurora-c) 16%, transparent),
+      transparent 66%
+    ),
+    var(--bm-bg);
+  transition: background 600ms var(--bm-spring);
+}
+
+.bm-root[data-bm-theme="light"] .bm-atmosphere {
+  background:
+    radial-gradient(
+      1100px 760px at 15% -6%,
+      color-mix(in srgb, var(--bm-aurora-a) 12%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      920px 680px at 88% 10%,
+      color-mix(in srgb, var(--bm-aurora-b) 10%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      1000px 720px at 52% 94%,
+      color-mix(in srgb, var(--bm-aurora-c) 8%, transparent),
+      transparent 64%
+    ),
+    linear-gradient(180deg, #f3f6fb 0%, #f7f9fc 50%, #f1f5fa 100%);
+}
+
+.bm-orb-field {
+  position: absolute;
+  inset: -12%;
+  opacity: calc(0.75 * var(--bm-light-intensity));
+  transition: opacity 280ms ease;
+}
+
+.bm-vol-orb {
+  position: absolute;
+  border-radius: 9999px;
+  /* Pure Gaussian multi-stop radial-gradient replaces redundant GPU filter: blur(95px)
+   * => identical volumetric softness while freeing 3 full-screen blur passes every frame */
+  will-change: transform;
+}
+
+.bm-vol-orb-1 {
+  width: 820px;
+  height: 680px;
+  top: -12%;
+  left: 38%;
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--bm-aurora-a) 44%, transparent) 0%,
+    color-mix(in srgb, var(--bm-aurora-a) 22%, transparent) 34%,
+    color-mix(in srgb, var(--bm-aurora-a) 6%, transparent) 58%,
+    transparent 74%
+  );
+  animation: bm-drift-1 26s ease-in-out infinite alternate;
+}
+
+.bm-vol-orb-2 {
+  width: 720px;
+  height: 640px;
+  top: 20%;
+  right: -10%;
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--bm-aurora-b) 38%, transparent) 0%,
+    color-mix(in srgb, var(--bm-aurora-b) 18%, transparent) 34%,
+    color-mix(in srgb, var(--bm-aurora-b) 5%, transparent) 58%,
+    transparent 74%
+  );
+  animation: bm-drift-2 31s ease-in-out infinite alternate;
+}
+
+.bm-vol-orb-3 {
+  width: 760px;
+  height: 660px;
+  bottom: -14%;
+  left: -8%;
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--bm-aurora-c) 34%, transparent) 0%,
+    color-mix(in srgb, var(--bm-aurora-c) 16%, transparent) 34%,
+    color-mix(in srgb, var(--bm-aurora-c) 4%, transparent) 58%,
+    transparent 74%
+  );
+  animation: bm-drift-3 29s ease-in-out infinite alternate;
+}
+
+.bm-root[data-bm-theme="light"] .bm-vol-orb-1 {
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--bm-aurora-a) 28%, transparent) 0%,
+    color-mix(in srgb, var(--bm-aurora-a) 12%, transparent) 36%,
+    transparent 72%
+  );
+}
+
+.bm-root[data-bm-theme="light"] .bm-vol-orb-2 {
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--bm-aurora-b) 26%, transparent) 0%,
+    color-mix(in srgb, var(--bm-aurora-b) 10%, transparent) 36%,
+    transparent 72%
+  );
+}
+
+.bm-root[data-bm-theme="light"] .bm-vol-orb-3 {
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--bm-aurora-c) 22%, transparent) 0%,
+    color-mix(in srgb, var(--bm-aurora-c) 8%, transparent) 36%,
+    transparent 72%
+  );
+}
+
+/* Ultra-fine optical grain (eliminates digital banding & adds real glass tactility) */
+.bm-grain {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+}
+
+.bm-root[data-bm-theme="light"] .bm-grain {
+  opacity: 0.02;
+}
+
+@keyframes bm-drift-1 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-64px, 48px, 0) scale(1.1);
+  }
+}
+
+@keyframes bm-drift-2 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.04);
+  }
+  100% {
+    transform: translate3d(-52px, -44px, 0) scale(0.95);
+  }
+}
+
+@keyframes bm-drift-3 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(72px, -38px, 0) scale(1.08);
+  }
+}
+
+/* ============================================================================
+ * 2. LIQUID GLASS SURFACES + DIRECTIONAL FRESNEL RIMS + POINTER SPECULAR GLOW
+ * ============================================================================ */
+.bm-glass,
+.bm-glass-clear,
+.bm-glass-thick {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  transition:
+    transform 320ms var(--bm-spring),
+    box-shadow 320ms var(--bm-spring),
+    background-color 280ms ease;
+}
+
+.bm-glass-island,
+.bm-glass-dock {
+  position: relative;
+  isolation: isolate;
+  transition:
+    transform 320ms var(--bm-spring),
+    box-shadow 320ms var(--bm-spring),
+    background-color 280ms ease;
+}
+
+.bm-glass {
+  background-color: var(--bm-glass-bg);
+  -webkit-backdrop-filter: blur(calc(26px * var(--bm-blur-scale))) saturate(195%);
+  backdrop-filter: blur(calc(26px * var(--bm-blur-scale))) saturate(195%);
+  box-shadow:
+    0 1px 2px var(--bm-shadow-contact),
+    0 14px 36px -10px var(--bm-shadow-ambient),
+    0 24px 56px -20px color-mix(in srgb, var(--bm-accent) 16%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--bm-rim-hi) 42%, transparent);
+}
+
+.bm-glass-clear {
+  background-color: var(--bm-glass-clear-bg);
+  -webkit-backdrop-filter: blur(calc(16px * var(--bm-blur-scale))) saturate(215%) brightness(1.06);
+  backdrop-filter: blur(calc(16px * var(--bm-blur-scale))) saturate(215%) brightness(1.06);
+  box-shadow:
+    0 1px 2px var(--bm-shadow-contact),
+    0 10px 28px -8px var(--bm-shadow-ambient),
+    inset 0 1px 0 color-mix(in srgb, var(--bm-rim-hi) 54%, transparent);
+}
+
+.bm-glass-thick {
+  background-color: var(--bm-glass-thick-bg);
+  -webkit-backdrop-filter: blur(calc(40px * var(--bm-blur-scale))) saturate(210%);
+  backdrop-filter: blur(calc(40px * var(--bm-blur-scale))) saturate(210%);
+  box-shadow:
+    0 2px 4px var(--bm-shadow-contact),
+    0 24px 64px -14px var(--bm-shadow-ambient),
+    0 32px 72px -24px color-mix(in srgb, var(--bm-accent) 22%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--bm-rim-hi) 56%, transparent);
+}
+
+.bm-glass-island {
+  background-color: var(--bm-glass-island-bg);
+  -webkit-backdrop-filter: blur(28px) saturate(205%);
+  backdrop-filter: blur(28px) saturate(205%);
+  box-shadow:
+    0 1px 2px var(--bm-shadow-contact),
+    0 12px 36px -10px var(--bm-shadow-ambient),
+    0 20px 44px -18px color-mix(in srgb, var(--bm-accent) 14%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--bm-rim-hi) 48%, transparent);
+}
+
+.bm-glass-dock {
+  background-color: var(--bm-glass-clear-bg);
+  -webkit-backdrop-filter: blur(calc(20px * var(--bm-blur-scale))) saturate(215%) brightness(1.06);
+  backdrop-filter: blur(calc(20px * var(--bm-blur-scale))) saturate(215%) brightness(1.06);
+  box-shadow:
+    0 1px 2px var(--bm-shadow-contact),
+    0 16px 40px -10px var(--bm-shadow-ambient),
+    0 20px 44px -18px color-mix(in srgb, var(--bm-accent) 22%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--bm-rim-hi) 56%, transparent);
+}
+
+/* Directional Fresnel Specular Gradient Border + Pointer-Chasing Edge Light */
+.bm-glass::before,
+.bm-glass-clear::before,
+.bm-glass-thick::before,
+.bm-glass-island::before,
+.bm-glass-dock::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    radial-gradient(
+      260px circle at var(--px, -500px) var(--py, -500px),
+      var(--bm-pointer-rim) 0%,
+      color-mix(in srgb, var(--bm-accent-bright) 52%, transparent) 38%,
+      transparent 72%
+    ),
+    linear-gradient(
+      var(--bm-light-angle),
+      var(--bm-rim-hi) 0%,
+      var(--bm-rim-mid) 36%,
+      transparent 58%,
+      var(--bm-rim-lo) 100%
+    );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+/* Internal Dome Sheen + Pointer-Following Surface Caustic */
+.bm-glass::after,
+.bm-glass-clear::after,
+.bm-glass-thick::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(
+      340px circle at var(--px, -500px) var(--py, -500px),
+      var(--bm-pointer-caustic) 0%,
+      transparent 68%
+    ),
+    linear-gradient(180deg, var(--bm-dome-sheen) 0%, transparent 38%);
+}
+
+/* L1 Recessed Optical Well (for nested tracks & fields) */
+.bm-well {
+  position: relative;
+  background-color: var(--bm-glass-well-bg);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow:
+    inset 0 1.5px 4px rgba(0, 0, 0, 0.3),
+    inset 0 -0.5px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Optically balanced segmented track well (symmetric top/bottom shadow so embedded pill looks dead-center) */
+.bm-well-segmented {
+  position: relative;
+  background-color: var(--bm-glass-well-bg);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 2.5px rgba(0, 0, 0, 0.28);
+}
+
+.bm-root[data-bm-theme="light"] .bm-glass,
+.bm-root[data-bm-theme="light"] .bm-glass-clear,
+.bm-root[data-bm-theme="light"] .bm-glass-thick,
+.bm-root[data-bm-theme="light"] .bm-glass-island,
+.bm-root[data-bm-theme="light"] .bm-glass-dock {
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.095),
+    0 1px 2px var(--bm-shadow-contact),
+    0 8px 24px -10px var(--bm-shadow-ambient),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94);
+}
+
+.bm-root[data-bm-theme="light"] .bm-glass-island {
+  background-color: rgba(255, 255, 255, 0.86);
+}
+
+.bm-root[data-bm-theme="light"] .bm-well,
+.bm-root[data-bm-theme="light"] .bm-well-segmented {
+  border-color: rgba(15, 23, 42, 0.08);
+  box-shadow:
+    inset 0 1px 2px rgba(15, 23, 42, 0.06),
+    inset 0 -0.5px 0 rgba(255, 255, 255, 0.8);
+}
+
+.bm-root .bm-seg-pill {
+  background:
+    radial-gradient(
+      100% 90% at 50% 0%,
+      color-mix(in srgb, var(--bm-accent-bright) 52%, transparent) 0%,
+      transparent 65%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--bm-accent) 95%, #ffffff 5%) 0%,
+      color-mix(in srgb, var(--bm-accent) 82%, var(--bm-accent-deep) 18%) 100%
+    );
+  box-shadow:
+    0 0 12px -2px color-mix(in srgb, var(--bm-accent) 46%, transparent),
+    inset 0 0 0 0.75px rgba(255, 255, 255, 0.34);
+}
+
+.bm-root .bm-seg-pill[data-tone="danger"] {
+  background:
+    radial-gradient(100% 90% at 50% 0%, rgba(255, 160, 180, 0.4) 0%, transparent 65%),
+    linear-gradient(180deg, #f43f5e 0%, #be123c 100%);
+  box-shadow:
+    0 0 12px -2px rgba(244, 63, 94, 0.45),
+    inset 0 0 0 0.75px rgba(255, 255, 255, 0.34);
+}
+
+.bm-root .bm-seg-tab-active {
+  color: #ffffff;
+}
+
+.bm-root[data-bm-theme="light"] .bm-seg-pill {
+  background: linear-gradient(180deg, #ffffff 0%, #fafbfd 100%);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.09),
+    0 2px 6px -1px rgba(15, 23, 42, 0.07),
+    inset 0 1px 0 #ffffff,
+    0 0 0 0.5px rgba(15, 23, 42, 0.07);
+}
+
+.bm-root[data-bm-theme="light"] .bm-seg-pill[data-tone="danger"] {
+  background: linear-gradient(180deg, #fff5f7 0%, #ffe6ec 100%);
+  box-shadow:
+    0 1px 2px rgba(190, 18, 60, 0.14),
+    inset 0 1px 0 #ffffff,
+    0 0 0 1px rgba(190, 18, 60, 0.24);
+}
+
+.bm-root[data-bm-theme="light"] .bm-seg-tab-active {
+  color: #0c1222;
+}
+
+.bm-root[data-bm-theme="light"] .bm-seg-tab-active[data-tone="danger"] {
+  color: #be123c;
+}
+
+/* Interactive Reduced Transparency Mode (for live A11y proof in Material Studio) */
+.bm-root .bm-reduced-transparency .bm-glass,
+.bm-root .bm-reduced-transparency .bm-glass-clear,
+.bm-root .bm-reduced-transparency .bm-glass-thick {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background-color: #141926;
+}
+
+.bm-root[data-bm-theme="light"] .bm-reduced-transparency .bm-glass,
+.bm-root[data-bm-theme="light"] .bm-reduced-transparency .bm-glass-clear,
+.bm-root[data-bm-theme="light"] .bm-reduced-transparency .bm-glass-thick {
+  background-color: #ffffff;
+}
+
+/* Note: Keep host, backdrop-filter, ::before Fresnel mask, ::after caustic, and active halos
+ * strictly locked to identical border-radius geometry (no un-inherited corner-shape: squircle
+ * mismatch that previously leaked dark corner crescents outside the glowing Fresnel rim). */
+
+/* Active Luminous Selected Glass Card (contour-exact rim highlight, zero outline gap) */
+.bm-glass-selected {
+  --bm-rim-hi: color-mix(in srgb, var(--bm-accent-bright) 92%, #ffffff 8%);
+  --bm-rim-mid: color-mix(in srgb, var(--bm-accent-bright) 48%, transparent);
+  --bm-rim-lo: color-mix(in srgb, var(--bm-accent) 68%, transparent);
+  background-color: color-mix(in srgb, var(--bm-accent) 13%, var(--bm-glass-bg));
+  box-shadow:
+    0 2px 4px var(--bm-shadow-contact),
+    0 20px 44px -12px color-mix(in srgb, var(--bm-accent) 44%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--bm-accent-bright) 68%, #ffffff 32%);
+}
+
+/* Below-the-fold sections skip off-screen layout, paint, and backdrop-filter work */
+.bm-section-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
+}
+
+/* Pure GPU opacity breathing dot (avoids main-thread ping layout/style ticks) */
+@keyframes bm-live-breathe {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+.bm-live-dot {
+  will-change: transform, opacity;
+  animation: bm-live-breathe 2.4s ease-in-out infinite;
+}
+
+/* High-Frequency Optical Calibration Grid (so draggable Liquid Glass Lens distortion is unmistakable) */
+.bm-optical-grid {
+  background-image:
+    linear-gradient(to right, var(--bm-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bm-grid-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ============================================================================
+ * 3. HERO & STUDIO REFRACTION PRISM RIBBONS (Passes Directly Behind Glass)
+ * ============================================================================ */
+.bm-prism-ribbon {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 9999px;
+  filter: blur(2px);
+}
+
+.bm-stage-prism {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      520px 320px at 14% 22%,
+      color-mix(in srgb, var(--bm-aurora-a) 72%, transparent),
+      transparent 68%
+    ),
+    radial-gradient(
+      460px 300px at 84% 26%,
+      color-mix(in srgb, var(--bm-aurora-b) 66%, transparent),
+      transparent 66%
+    ),
+    radial-gradient(
+      540px 320px at 54% 92%,
+      color-mix(in srgb, var(--bm-aurora-c) 62%, transparent),
+      transparent 68%
+    ),
+    linear-gradient(135deg, #0b1122 0%, #090d18 100%);
+}
+
+.bm-root[data-bm-theme="light"] .bm-stage-prism {
+  background:
+    radial-gradient(
+      520px 320px at 14% 22%,
+      color-mix(in srgb, var(--bm-aurora-a) 54%, transparent),
+      transparent 66%
+    ),
+    radial-gradient(
+      460px 300px at 84% 26%,
+      color-mix(in srgb, var(--bm-aurora-b) 50%, transparent),
+      transparent 64%
+    ),
+    radial-gradient(
+      540px 320px at 54% 92%,
+      color-mix(in srgb, var(--bm-aurora-c) 46%, transparent),
+      transparent 66%
+    ),
+    linear-gradient(135deg, #d7e3f6 0%, #e5ebf7 50%, #dbe3f5 100%);
+}
+
+/* ============================================================================
+ * 4. TACTILE OPTICAL JEWEL CONTROLS (2026 Liquid Glass — Zero 2010 Plastic Bevel)
+ * ============================================================================ */
+.bm-btn-luminous {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #ffffff;
+  background:
+    radial-gradient(
+      110% 85% at 50% -10%,
+      color-mix(in srgb, var(--bm-accent-bright) 58%, transparent) 0%,
+      transparent 64%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--bm-accent) 96%, #ffffff 4%) 0%,
+      color-mix(in srgb, var(--bm-accent) 82%, var(--bm-accent-deep) 18%) 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    inset 0 0 0 0.75px rgba(255, 255, 255, 0.24),
+    0 1px 2px rgba(0, 0, 0, 0.28),
+    0 10px 26px -10px color-mix(in srgb, var(--bm-accent) 68%, transparent),
+    0 0 0 0.5px color-mix(in srgb, var(--bm-accent-bright) 34%, transparent);
+  transition:
+    transform 220ms var(--bm-spring),
+    box-shadow 240ms var(--bm-spring);
+}
+
+.bm-btn-luminous:hover {
+  transform: translate3d(0, -1px, 0);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.62),
+    inset 0 0 0 0.75px rgba(255, 255, 255, 0.36),
+    0 2px 6px rgba(0, 0, 0, 0.28),
+    0 14px 34px -8px color-mix(in srgb, var(--bm-accent) 78%, transparent),
+    0 0 0 0.5px color-mix(in srgb, var(--bm-accent-bright) 52%, transparent);
+}
+
+.bm-btn-luminous:active {
+  transform: translateY(0) scale(0.975);
+}
+
+.bm-btn-glass {
+  color: var(--bm-fg);
+  background-color: var(--bm-glass-bg);
+  -webkit-backdrop-filter: blur(20px) saturate(190%);
+  backdrop-filter: blur(20px) saturate(190%);
+  box-shadow:
+    inset 0 1px 0 var(--bm-rim-hi),
+    inset 0 0 0 1px var(--bm-rim-mid),
+    0 6px 18px -6px var(--bm-shadow-ambient);
+  transition:
+    transform 240ms var(--bm-spring),
+    background-color 200ms ease,
+    box-shadow 240ms var(--bm-spring);
+}
+
+.bm-btn-glass:hover {
+  transform: translateY(-1.5px);
+  background-color: color-mix(in srgb, var(--bm-glass-thick-bg) 92%, var(--bm-accent) 8%);
+}
+
+.bm-btn-glass:active {
+  transform: translateY(0) scale(0.975);
+}
+
+.bm-root[data-bm-theme="light"] .bm-btn-luminous {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.44),
+    inset 0 0 0 0.75px rgba(255, 255, 255, 0.22),
+    0 1px 2px rgba(15, 23, 42, 0.14),
+    0 4px 14px -4px color-mix(in srgb, var(--bm-accent) 36%, transparent),
+    0 0 0 0.5px color-mix(in srgb, var(--bm-accent-deep) 24%, transparent);
+}
+
+.bm-root[data-bm-theme="light"] .bm-btn-glass {
+  background-color: rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.12),
+    inset 0 1px 0 #ffffff,
+    0 1px 2px rgba(15, 23, 42, 0.06),
+    0 2px 6px -2px rgba(15, 23, 42, 0.05);
+}
+
+/* Optical Hero Display Text Gradient */
+.bm-headline-grad {
+  background: linear-gradient(180deg, #ffffff 18%, rgba(215, 228, 255, 0.78) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bm-root[data-bm-theme="light"] .bm-headline-grad {
+  background: linear-gradient(180deg, #090f1f 18%, #2a3c63 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 3D Chromatic Optical Spheres */
+.bm-orb {
+  position: relative;
+  border-radius: 9999px;
+  transition:
+    transform 320ms var(--bm-spring),
+    box-shadow 320ms var(--bm-spring);
+}
+
+.bm-orb::after {
+  content: "";
+  position: absolute;
+  top: 14%;
+  left: 18%;
+  width: 34%;
+  height: 24%;
+  border-radius: 9999px;
+  background: radial-gradient(ellipse, rgba(255, 255, 255, 0.88) 0%, transparent 75%);
+  transform: rotate(-28deg);
+  pointer-events: none;
+}
+
+.bm-orb-cobalt {
+  background: radial-gradient(circle at 34% 28%, #9cd1ff 0%, #1f74ff 48%, #00359e 100%);
+  box-shadow:
+    0 10px 26px -6px rgba(31, 116, 255, 0.65),
+    inset 0 -4px 10px rgba(0, 26, 94, 0.55);
+}
+
+.bm-orb-iris {
+  background: radial-gradient(circle at 34% 28%, #c7caff 0%, #5b63f6 48%, #282c9e 100%);
+  box-shadow:
+    0 10px 26px -6px rgba(91, 99, 246, 0.65),
+    inset 0 -4px 10px rgba(26, 24, 96, 0.55);
+}
+
+.bm-orb-amethyst {
+  background: radial-gradient(circle at 34% 28%, #e4d1ff 0%, #8b5cf6 48%, #4b1fa8 100%);
+  box-shadow:
+    0 10px 26px -6px rgba(139, 92, 246, 0.65),
+    inset 0 -4px 10px rgba(54, 15, 118, 0.55);
+}
+
+.bm-orb-cerulean {
+  background: radial-gradient(circle at 34% 28%, #a5f3fc 0%, #0891b2 48%, #034d66 100%);
+  box-shadow:
+    0 10px 26px -6px rgba(8, 145, 178, 0.65),
+    inset 0 -4px 10px rgba(2, 56, 76, 0.55);
+}
+
+.bm-orb-solar {
+  background: radial-gradient(circle at 34% 28%, #ffd1a6 0%, #e05a14 48%, #8c2c00 100%);
+  box-shadow:
+    0 10px 26px -6px rgba(224, 90, 20, 0.65),
+    inset 0 -4px 10px rgba(102, 28, 0, 0.55);
+}
+
+.bm-orb-crimson {
+  background: radial-gradient(circle at 34% 28%, #ffc0d6 0%, #e11d64 48%, #850837 100%);
+  box-shadow:
+    0 10px 26px -6px rgba(225, 29, 100, 0.65),
+    inset 0 -4px 10px rgba(104, 5, 42, 0.55);
+}
+
+/* Machined Liquid Pill Range Input (macOS Control Center Bar) */
+.bm-liquid-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.bm-liquid-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+.bm-liquid-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -8px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #ffffff 0%, #e9eef8 100%);
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.32),
+    0 0 0 1px rgba(15, 23, 42, 0.12),
+    inset 0 1px 0 #ffffff;
+  transition: transform 200ms var(--bm-spring);
+}
+
+.bm-liquid-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+/* Animated Audio Equalizer Bars */
+@keyframes bm-eq {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.bm-eq-bar {
+  transform-origin: bottom;
+  will-change: transform;
+  animation: bm-eq 1.15s ease-in-out infinite;
+}
+
+.bm-eq-bar-2 {
+  animation-delay: 0.22s;
+  animation-duration: 0.92s;
+}
+.bm-eq-bar-3 {
+  animation-delay: 0.44s;
+  animation-duration: 1.3s;
+}
+.bm-eq-bar-4 {
+  animation-delay: 0.14s;
+  animation-duration: 1.05s;
+}
+
+/* Floating macOS Dock Icon Magnification */
+.bm-dock-item {
+  transition:
+    transform 280ms var(--bm-spring),
+    box-shadow 280ms var(--bm-spring);
+}
+
+.bm-dock-item:hover {
+  transform: translateY(-6px) scale(1.16);
+}
+
+/* Multi-Layer Liquid Crystal Jewel Internal Swirl Animations */
+@keyframes bm-jewel-orbit-cw {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.08);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+@keyframes bm-jewel-orbit-ccw {
+  0% {
+    transform: rotate(360deg) scale(1.04);
+  }
+  50% {
+    transform: rotate(180deg) scale(0.95);
+  }
+  100% {
+    transform: rotate(0deg) scale(1.04);
+  }
+}
+
+.bm-jewel-swirl-a {
+  animation: bm-jewel-orbit-cw 13s linear infinite;
+}
+
+.bm-jewel-swirl-b {
+  animation: bm-jewel-orbit-ccw 17s linear infinite;
+}
+
+.group:hover .bm-jewel-swirl-a,
+.bm-jewel-swirl-active.bm-jewel-swirl-a {
+  animation-duration: 6.5s;
+}
+
+.group:hover .bm-jewel-swirl-b,
+.bm-jewel-swirl-active.bm-jewel-swirl-b {
+  animation-duration: 8.5s;
+}
+
+/* HarmonyOS Full-Effect Slider Liquid Shimmer & Touch-Born Optical Ripples */
+@keyframes bm-liquid-shimmer {
+  0% {
+    transform: translateX(-110%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+.bm-slider-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.34) 48%,
+    transparent 100%
+  );
+  animation: bm-liquid-shimmer 1.85s cubic-bezier(0.35, 0.1, 0.25, 1) infinite;
+}
+
+@keyframes bm-optical-ripple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.15);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.8);
+    opacity: 0;
+  }
+}
+
+.bm-touch-ripple {
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.42) 0%,
+    color-mix(in srgb, var(--bm-accent-bright) 38%, transparent) 44%,
+    transparent 74%
+  );
+  animation: bm-optical-ripple 540ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Default center-anchored GPU transform for draggable LiquidGlassLens (imperative JS overrides inline) */
+.bm-liquid-lens {
+  transform: translate3d(0px, 0px, 0) translate(-50%, -50%) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bm-vol-orb,
+  .bm-eq-bar,
+  .bm-live-dot,
+  .bm-jewel-swirl-a,
+  .bm-jewel-swirl-b,
+  .bm-slider-shimmer,
+  .bm-touch-ripple {
+    animation: none;
+  }
+}
