@@ -64,7 +64,7 @@ async function packTokensTarball(destDir: string): Promise<string> {
     const tgz = readdirSync(destDir).find((f) => f.endsWith('.tgz'));
     if (tgz) {
       const tgzPath = join(destDir, tgz);
-      const list = runCmd('tar', ['-tzf', tgzPath], destDir);
+      const list = runCmd('tar', ['-tzf', tgz], destDir);
       if (list.includes('dist/index.d.ts') && list.includes('dist/tokens.css')) {
         return tgzPath;
       }
@@ -126,6 +126,7 @@ function runCmd(cmd: string, args: string[], cwd: string): string {
       cwd,
       encoding: 'utf8',
       env: { ...process.env, NO_COLOR: '1', FORCE_COLOR: '0' },
+      shell: process.platform === 'win32' && cmd === 'pnpm',
       stdio: 'pipe',
     });
   } catch (err) {
@@ -147,7 +148,7 @@ function createConsumerProject(
   mkdirSync(join(appDir, 'src'), { recursive: true });
 
   const deps: Record<string, string> = {
-    '@openlinkos/tact-tokens': `file:${tokensTgzPath}`,
+    '@openlinkos/tact-tokens': `file:${tokensTgzPath.replace(/\\/g, '/')}`,
     react: '19.3.1',
     'react-dom': '19.3.1',
   };
@@ -1809,10 +1810,12 @@ with sync_playwright() as p:
 `;
 
   return new Promise((resolvePromise, rejectPromise) => {
-    const child = spawn(PYTHON_BIN, ['-c', script, baseUrl], {
+    const child = spawn(PYTHON_BIN, ['-', baseUrl], {
       cwd: repoRoot,
-      stdio: ['ignore', 'pipe', 'pipe'],
+      stdio: ['pipe', 'pipe', 'pipe'],
     });
+    child.on('error', rejectPromise);
+    child.stdin.end(script);
     let stdout = '';
     let stderr = '';
     child.stdout.on('data', (chunk) => {
@@ -4048,10 +4051,12 @@ with sync_playwright() as p:
 `;
 
   return new Promise((resolvePromise, rejectPromise) => {
-    const child = spawn(PYTHON_BIN, ['-c', script, baseUrl], {
+    const child = spawn(PYTHON_BIN, ['-', baseUrl], {
       cwd: repoRoot,
-      stdio: ['ignore', 'pipe', 'pipe'],
+      stdio: ['pipe', 'pipe', 'pipe'],
     });
+    child.on('error', rejectPromise);
+    child.stdin.end(script);
     let stdout = '';
     let stderr = '';
     child.stdout.on('data', (chunk) => {

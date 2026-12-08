@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -664,11 +665,12 @@ describe('@openlinkos/tact-registry static JSON artifacts', () => {
   });
 
   it('passes strict TypeScript typechecking with skipLibCheck: false', async () => {
-    const tscBin = join(pkgRoot, '..', '..', 'node_modules', '.bin', 'tsc');
+    const req = createRequire(import.meta.url);
+    const tscBin = join(dirname(req.resolve('typescript/package.json')), 'bin', 'tsc');
     for (let attempt = 0; attempt < 3; attempt += 1) {
       await waitForTokensDist();
       try {
-        execFileSync(tscBin, ['-p', join(pkgRoot, 'tsconfig.json'), '--noEmit'], {
+        execFileSync(process.execPath, [tscBin, '-p', join(pkgRoot, 'tsconfig.json'), '--noEmit'], {
           cwd: pkgRoot,
           stdio: 'pipe',
         });

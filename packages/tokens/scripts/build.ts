@@ -549,7 +549,10 @@ writeFileSync(dataPath, generateDataTs(resolved, flat));
 const req = createRequire(import.meta.url);
 try {
   const biomeBin = join(dirname(req.resolve('@biomejs/biome/package.json')), 'bin', 'biome');
-  execFileSync(biomeBin, ['format', '--write', dataPath], { cwd: pkg, stdio: 'pipe' });
+  execFileSync(process.execPath, [biomeBin, 'format', '--write', dataPath], {
+    cwd: pkg,
+    stdio: 'pipe',
+  });
 } catch {
   // @biomejs/biome is optional outside the monorepo
 }

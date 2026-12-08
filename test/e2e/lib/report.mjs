@@ -58,6 +58,7 @@ export function execCmd(
     const child = spawn(cmd, args, {
       cwd,
       env,
+      shell: process.platform === 'win32' && (cmd === 'pnpm' || cmd === 'npx'),
       stdio: ['ignore', 'pipe', 'pipe'],
     });
     let stdout = '';
