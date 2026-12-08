@@ -3772,6 +3772,10 @@
   .ol-tabs-indicator,
   [role="tab"],
   [role="radio"],
+  [role="switch"],
+  .ol-micro-switch-chip,
+  .ol-micro-switch-track,
+  .ol-micro-switch-thumb,
   [aria-pressed="true"] {
     transition: none;
   }
